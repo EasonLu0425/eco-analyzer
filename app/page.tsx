@@ -177,7 +177,7 @@ async function DashboardContent() {
         {pricesFetchedAt && (
           <> · 價格資料更新於 {new Date(pricesFetchedAt).toLocaleString('zh-TW')}</>
         )}
-        <a href="/history" className="ml-2 hover:text-dim transition-colors">歷史記錄 →</a>
+        <Link href="/history" className="ml-2 hover:text-dim transition-colors">歷史記錄 →</Link>
       </p>
     </div>
   )
