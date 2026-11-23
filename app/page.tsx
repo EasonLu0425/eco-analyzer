@@ -14,6 +14,7 @@ import { computeFearGreed } from '@/lib/fear-greed'
 import { computeIndicators } from '@/lib/indicators'
 import { computeCorrelation } from '@/lib/correlation'
 import { getPriceHistory } from '@/lib/price-store'
+import { PRICE_CHART_DAYS } from '@/lib/price-chart'
 import { getMeta } from '@/lib/meta-store'
 import { getNewsForDate } from '@/lib/news-store'
 import { SessionNewsPanel } from '@/components/dashboard/SessionNewsPanel'
@@ -75,7 +76,11 @@ async function DashboardContent() {
   const dateLabel = new Date(report.date).toLocaleDateString('zh-TW', {
     year: 'numeric', month: 'long', day: 'numeric', weekday: 'long',
   })
-  const hasPrices = (report.priceTrends ?? []).length > 0
+  const priceTrends = report.priceTrends ?? []
+  const hasPrices = priceTrends.length > 0
+  const priceSeries = Object.fromEntries(
+    priceTrends.map(t => [t.ticker, getPriceHistory(t.ticker, PRICE_CHART_DAYS)]),
+  )
   const volatility = volForecast(longHistory.map(r => r.date), longHistory.map(r => r.close))
   const tsmcRevenue = revenueSignal(getSeries('rev_yoy:2330'))
   const watchSignals = getLatestWatchSignals()
@@ -118,8 +123,8 @@ async function DashboardContent() {
         <>
           <hr />
           <div className="py-6">
-            <p className="font-mono text-xs text-ghost mb-5">ETF 價格</p>
-            <PriceTrendPanel trends={report.priceTrends ?? []} />
+            <p className="font-mono text-xs text-ghost mb-2">ETF 價格 · 近 {PRICE_CHART_DAYS} 日走勢（點選切換標的）</p>
+            <PriceTrendPanel trends={priceTrends} series={priceSeries} />
           </div>
         </>
       )}
