@@ -76,6 +76,7 @@ export function AllocationPanel({ result }: { result: AllocationResult | null })
         </ul>
         <p className="mt-2 leading-relaxed">
           方向（漲或跌）在 10 年回測與盲測中沒有可靠預測力，所以目標比例只看風險（趨勢與波動），不受新聞訊號影響。
+          唯一例外是景氣階段：只有「趨緩期」（領先指標見頂回落）會小幅調降比例，樣本只有幾輪景氣循環，證據偏弱。
           每日訊號只調整「靠近目標的速度」：買進＝全速、觀望＝一半、避開＝暫停新增買進。
           不含手續費與稅，僅供資金規劃參考，不是投資建議。
         </p>

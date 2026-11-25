@@ -27,6 +27,13 @@ pnpm fetch-prices
 這會對 0050.TW、00692.TW、00878.TW、^TWII、^GSPC 進行增量更新（首次執行抓取近一年；之後會從最後一筆日期**重抓**並覆寫，確保盤中存入的未收盤資料被修正為收盤價）。
 若 `data/prices/` 目錄尚不存在或無資料，正常繼續，後續步驟以「無價格資料」處理。
 
+**`morning`**：再執行
+```bash
+pnpm fetch-cycle
+```
+更新景氣指標（國發會官方指標＋美國 FRED；官方每月約 27 日才更新一次，其餘日子重跑只是覆寫相同數字，無害）。
+失敗（網路或格式異動）**不中止流程**，在最後回覆中註明；Step 2.9 會以「景氣資料不足」處理。
+
 **`midday` / `close`**：再執行
 ```bash
 pnpm fetch-intraday --session=<session>
@@ -176,6 +183,30 @@ null 時標注「相關性資料不足」。
 
 台積電月營收年增率是量化訊號，由儀表板直接用 `macro_series` 計算，這裡不用處理。
 
+## Step 2.9 — 景氣階段（以 targetDate 為基準）
+
+這是景氣循環的背景資訊（國發會領先指標＋景氣對策信號），**不影響** Step 3 的 `signal` 與 `sentimentScore`，
+只在 `summary` / `risks` 交代背景。對部位建議的影響由 `lib/position-sizing.ts` 另外處理，這裡不要重複計算。
+
+寫暫時腳本（用完刪除）：
+
+```typescript
+import { getCycleSnapshot } from '../lib/cycle/current'
+console.log(JSON.stringify(getCycleSnapshot('<targetDate>')))
+```
+
+結果是 `null`（資料庫還沒有景氣資料），或含下列欄位的物件：`stage`（recovery／expansion／slowdown／contraction）、`label`、
+`month`（最新已公布的資料月份）、`level`（領先指標，100 = 趨勢）、`momentum`（近 3 月變化）、`monthsInStage`、`ageMonths`、
+`isStale`、`signal`（景氣對策信號分數與燈號）。程式只採用 `targetDate` 當天**已公布**的資料，回溯補漏日不會看到之後才公布的數字，
+所以補漏日照常查。
+
+- `null` 或 `isStale: true`（資料超過 4 個月沒更新）→ 本步驟略過，**不要**從新聞推測景氣階段；最後回覆註明「景氣資料不足，請執行 `pnpm fetch-cycle`」。
+- `slowdown`（趨緩期）或 `contraction`（衰退期），或 `monthsInStage` 為 1（剛換階段）→ `summary` 用一句交代
+  （例如「官方領先指標已進入趨緩期，景氣見頂跡象」），並註明資料月份（官方資料比市場慢 1 到 2 個月）。
+- `slowdown` 時，3 個 `risks` 放一項「領先指標轉弱（趨緩期）」；已有更重要的風險就取代最不重要的那一項，**不要**增加到第 4 項。
+- `expansion`、`recovery` 且階段沒換 → 不必提，避免每天重複同一句話。
+- 階段是月資料，**不可**拿來解釋當天的漲跌；它描述背景，不是當日新聞。
+
 ## Step 3 — 綜合分析
 
 以繁體中文分析台灣 ETF（0050、00692、00878）在 `targetDate` 當時是否適合買進。分兩層，**先基本面、後技術面**，不可混成一個情緒分。
@@ -212,6 +243,7 @@ null 時標注「相關性資料不足」。
 1. **`targetDate` 當日新聞**（若為回溯補漏日且搜尋不到新聞，明確在 summary 中註明「當日新聞資料有限，以價格趨勢為主要判斷依據」）
 2. **價格與技術指標**（Step 2.5、2.6）
 3. **歷史情緒趨勢**（若有）：僅供參考，用來看基本面敘事是否出現轉折，不是決策依據
+4. **景氣階段**（Step 2.9）：僅供背景，不改變 `signal` 與 `sentimentScore`
 
 產生以下結構的 JSON：
 
@@ -288,3 +320,4 @@ topHeadlines 選取最重要的 5 則新聞（若不足 5 則，全部列出；�
 - 本次共補齊幾天（列出日期清單）
 - 每一天的訊號、分數摘要（一行一天）
 - 若有任何日期因搜尋不到新聞而以「價格趨勢為主」產生報告，特別標註出來
+- 景氣階段：最新資料月份、階段與已持續月數；資料不足、過舊或 `pnpm fetch-cycle` 失敗時如實註明

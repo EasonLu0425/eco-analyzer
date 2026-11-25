@@ -9,10 +9,19 @@
  *     strong-buy/buy = full step, hold = half, avoid/strong-avoid = pause new buying.
  *   - Each step is capped at a fraction of total assets, so money goes in over several days.
  *
+ * One deliberate, small exception: the business-cycle stage (lib/cycle) trims the target in the
+ * 'slowdown' stage only (leading index above trend but falling). Over 2016–2026 the index's return in
+ * the 3 months after slowdown months was below every other stage's, in both halves of the sample and
+ * with non-overlapping samples, but that rests on a handful of cycles and is concentrated in 2021–2026.
+ * So the cut is modest and de-risk-only. 'contraction' is NOT cut: stocks usually bottom before the
+ * data does, and the historical return after it was the highest. Zero SIZING.cycleAdjust.slowdown to
+ * switch the factor off.
+ *
  * Total assets = holdings at market + cash. Targets are split equally across tracked tickers.
  * Fees and taxes are not modelled; the advice is a planning aid, not a recommendation to trade.
  */
 import type { ETFSignal } from '@/types'
+import type { CycleStage } from './cycle/types'
 import { volRegime, type VolRegime } from './vol-forecast'
 
 export const SIZING = {
@@ -20,6 +29,7 @@ export const SIZING = {
   trendUp: 0.1,          // above MA200 and MA60 rising
   trendDown: -0.2,       // below MA200
   volAdjust: { low: 0.05, normal: 0, high: -0.1, extreme: -0.2, unknown: 0 } satisfies Record<VolRegime, number>,
+  cycleAdjust: { recovery: 0, expansion: 0, slowdown: -0.1, contraction: 0 } satisfies Record<CycleStage, number>,
   stepFraction: 0.25,    // max share of total assets moved in one step
   rebalanceBand: 0.1,    // trim only when exposure exceeds target by more than this
   pace: { 'strong-buy': 1, buy: 1, hold: 0.5, avoid: 0, 'strong-avoid': 0 } satisfies Record<ETFSignal, number>,
@@ -30,6 +40,8 @@ export interface MarketContext {
   aboveMa200: boolean | null
   ma60Rising: boolean | null
   volPercentile: number | null
+  /** Business-cycle stage; null = unavailable or stale (neutral), undefined = caller does not supply it (no factor). */
+  cycleStage?: CycleStage | null
 }
 
 export interface SizingPosition {
@@ -83,6 +95,21 @@ const VOL_LABEL: Record<VolRegime, string> = {
   low: '低波動', normal: '一般波動', high: '高波動', extreme: '極端高波動', unknown: '波動資料不足',
 }
 
+const CYCLE_DETAIL: Record<CycleStage, string> = {
+  recovery: '復甦期（不調整）',
+  expansion: '擴張期（不調整）',
+  slowdown: '趨緩期：領先指標高於趨勢但開始下滑，降低曝險',
+  contraction: '衰退期（不調整：股市低點多半早於指標落底，不追殺）',
+}
+
+function cycleFactor(stage: CycleStage | null, notes: string[]): SizingFactor {
+  if (stage === null) {
+    notes.push('景氣階段資料不足或過舊（請執行 pnpm fetch-cycle），景氣階段以中性計算')
+    return { label: '景氣階段', delta: 0, detail: '資料不足，視為中性' }
+  }
+  return { label: '景氣階段', delta: SIZING.cycleAdjust[stage], detail: CYCLE_DETAIL[stage] }
+}
+
 function buildFactors(m: MarketContext, notes: string[]): SizingFactor[] {
   let trend: SizingFactor
   if (m.aboveMa200 == null) {
@@ -100,7 +127,8 @@ function buildFactors(m: MarketContext, notes: string[]): SizingFactor[] {
   if (regime === 'unknown') notes.push('波動資料不足，波動以一般計算')
   const vol: SizingFactor = { label: '波動', delta: SIZING.volAdjust[regime], detail: VOL_LABEL[regime] }
 
-  return [{ label: '基準', delta: SIZING.baseExposure, detail: '預設的股票曝險比例' }, trend, vol]
+  const cycle = m.cycleStage === undefined ? [] : [cycleFactor(m.cycleStage, notes)]
+  return [{ label: '基準', delta: SIZING.baseExposure, detail: '預設的股票曝險比例' }, trend, vol, ...cycle]
 }
 
 interface Priced extends SizingPosition { price: number; value: number }

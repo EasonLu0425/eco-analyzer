@@ -1,10 +1,11 @@
 /**
  * Glue between stored data and the pure sizing rules: reads the user's portfolio, the latest
- * daily signal, and 0050's price history (market trend and volatility proxy), then asks
- * `suggestAllocation` what to do today.
+ * daily signal, 0050's price history (market trend and volatility proxy) and the business-cycle
+ * stage, then asks `suggestAllocation` what to do today.
  */
 import type Database from 'better-sqlite3'
 import type { ETFSignal } from '@/types'
+import { getCycleSnapshot } from './cycle/current'
 import { getDb } from './db'
 import { getPortfolio } from './portfolio-store'
 import { getPriceHistory } from './price-store'
@@ -62,6 +63,9 @@ export function getAllocationAdvice(db?: Database.Database, portfolioDb?: Databa
   const vol = volForecast(market.map(r => r.date), closes)
   const report = getLatestReport(d)
   const signal = report?.signal ?? NEUTRAL_SIGNAL
+  const asOfDate = market.at(-1)?.date ?? new Date().toISOString().slice(0, 10)
+  const cycle = getCycleSnapshot(asOfDate, d)
+  const cycleStage = cycle && !cycle.isStale ? cycle.stage : null
 
   const priceDates: Record<string, string> = {}
   const positions = portfolio.holdings.map(h => {
@@ -71,7 +75,7 @@ export function getAllocationAdvice(db?: Database.Database, portfolioDb?: Databa
   })
 
   const advice = suggestAllocation({
-    market: { signal, ...trendFromCloses(closes), volPercentile: vol?.volPercentile ?? null },
+    market: { signal, ...trendFromCloses(closes), volPercentile: vol?.volPercentile ?? null, cycleStage },
     cash: portfolio.cash,
     positions,
   })
