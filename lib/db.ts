@@ -118,6 +118,34 @@ export function runMigrations(db: Database.Database): void {
       source TEXT NOT NULL DEFAULT '',
       PRIMARY KEY (date, key)
     );
+
+    -- Open-ended events the daily analysis follows until they resolve or go quiet (see eco-analyze Step 2.8).
+    -- Never feeds signal or sentimentScore. Caps and stale-dropping live in lib/tracked-items.ts.
+    CREATE TABLE IF NOT EXISTS tracked_items (
+      id               TEXT PRIMARY KEY,
+      title            TEXT NOT NULL,
+      kind             TEXT NOT NULL,
+      why              TEXT NOT NULL,
+      next_trigger     TEXT NOT NULL,
+      resolution       TEXT NOT NULL,
+      importance       INTEGER NOT NULL,
+      status           TEXT NOT NULL,
+      pinned           INTEGER NOT NULL DEFAULT 0,
+      opened_date      TEXT NOT NULL,
+      last_update_date TEXT NOT NULL,
+      closed_date      TEXT,
+      close_reason     TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_tracked_items_status ON tracked_items(status);
+
+    -- One row per (item, day, source headline), so replaying the same news never duplicates the timeline.
+    CREATE TABLE IF NOT EXISTS tracked_item_updates (
+      item_id TEXT NOT NULL,
+      date    TEXT NOT NULL,
+      note    TEXT NOT NULL,
+      source  TEXT NOT NULL,
+      PRIMARY KEY (item_id, date, source)
+    );
   `)
 
   const watchCols = db.prepare('PRAGMA table_info(watch_signals)').all() as Array<{ name: string }>

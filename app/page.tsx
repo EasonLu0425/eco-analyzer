@@ -23,6 +23,8 @@ import { volForecast } from '@/lib/vol-forecast'
 import { WatchSignalsPanel } from '@/components/dashboard/WatchSignalsPanel'
 import { getSeries } from '@/lib/macro-store'
 import { getLatestWatchSignals, revenueSignal } from '@/lib/watch-signals'
+import { TrackedItemsPanel } from '@/components/dashboard/TrackedItemsPanel'
+import { CLOSED_LIST_LIMIT, getActiveItems, getRecentlyClosed, getTimeline } from '@/lib/tracked-items'
 import { AllocationPanel } from '@/components/portfolio/AllocationPanel'
 import { getAllocationAdvice } from '@/lib/allocation-advice'
 import { getLatestReport } from '@/lib/report-store'
@@ -75,6 +77,9 @@ function DashboardContent() {
   const volatility = volForecast(longHistory.map(r => r.date), longHistory.map(r => r.close))
   const tsmcRevenue = revenueSignal(getSeries('rev_yoy:2330'))
   const watchSignals = getLatestWatchSignals()
+  const trackedActive = getActiveItems()
+  const trackedClosed = getRecentlyClosed(CLOSED_LIST_LIMIT)
+  const trackedTimelines = Object.fromEntries(trackedActive.map(i => [i.id, getTimeline(i.id)]))
 
   return (
     <div>
@@ -160,6 +165,12 @@ function DashboardContent() {
       <div className="py-6">
         <p className="font-mono text-xs text-ghost mb-5">長期觀察訊號 · AI 資本支出論述</p>
         <WatchSignalsPanel revenue={tsmcRevenue} signals={watchSignals} today={report.date} />
+      </div>
+
+      <hr />
+      <div className="py-6">
+        <p className="font-mono text-xs text-ghost mb-5">追蹤中事件 · 由每日分析挑選</p>
+        <TrackedItemsPanel active={trackedActive} closed={trackedClosed} timelines={trackedTimelines} today={report.date} />
       </div>
 
       <hr />

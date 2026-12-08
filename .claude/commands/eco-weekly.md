@@ -40,6 +40,9 @@ weeklyInsight: 200字內的本週市場洞察，包含主要驅動力與技術�
 vsLastWeek: 與上週比較的一句話總結（如有上週資料，否則省略）
 ```
 
+另外讀取本週結案或被剔除的追蹤項目：呼叫 `getRecentlyClosed(50)` from `lib/tracked-items.ts`，只留 `closedDate` 落在 weekStart～weekEnd 的項目。
+若有，在 `weeklyInsight` 用一句話交代（例如「本週結案：輝達 CEO 繼任（新任 CEO 就任）」）；沒有就不提。不要為此修改 `WeeklyReport` 的欄位。
+
 ## Step 5 — 組裝並儲存
 
 產生符合 `WeeklyReport` 型別的 JSON，儲存至：
