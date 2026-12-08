@@ -28,9 +28,21 @@ import { CLOSED_LIST_LIMIT, getActiveItems, getRecentlyClosed, getTimeline } fro
 import { AllocationPanel } from '@/components/portfolio/AllocationPanel'
 import { getAllocationAdvice } from '@/lib/allocation-advice'
 import { getLatestReport } from '@/lib/report-store'
+import { CompanyFinancialsPanel } from '@/components/dashboard/CompanyFinancialsPanel'
+import { loadCompanyFinancials, summarizeCompany } from '@/lib/company-financials'
 
 const ALL_HISTORY = 100000   // price-store limit large enough to mean "every bar"
 const INDICATOR_DAYS = 90
+
+/** A bad hand edit of the data file must not take the whole dashboard down. */
+function getCompanySummaries(today: string) {
+  try {
+    return loadCompanyFinancials().map(c => summarizeCompany(c, today))
+  } catch (err) {
+    console.error('[dashboard] company financials unavailable:', err)
+    return null
+  }
+}
 
 function DashboardSkeleton() {
   return (
@@ -165,6 +177,12 @@ function DashboardContent() {
       <div className="py-6">
         <p className="font-mono text-xs text-ghost mb-5">長期觀察訊號 · AI 資本支出論述</p>
         <WatchSignalsPanel revenue={tsmcRevenue} signals={watchSignals} today={report.date} />
+      </div>
+
+      <hr />
+      <div className="py-6">
+        <p className="font-mono text-xs text-ghost mb-5">AI 大廠債務與現金流 · 財報季資料</p>
+        <CompanyFinancialsPanel companies={getCompanySummaries(report.date)} />
       </div>
 
       <hr />

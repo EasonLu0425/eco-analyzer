@@ -1,0 +1,117 @@
+{
+  "companies": [
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "nextReport": null,
+      "quarters": [
+        { "periodEnd": "2025-09-30", "months": 3, "ocf": 45057, "capex": 19394, "customerPrepayments": 0 },
+        { "periodEnd": "2026-09-30", "months": 3, "ocf": 58000, "capex": 39367, "customerPrepayments": 0 }
+      ],
+      "balance": { "asOf": "2026-09-30", "cash": 64509, "debt": 35481, "priorDebt": { "asOf": "2026-06-30", "value": 40294 } },
+      "commitments": { "leasesNotCommenced": 364600, "purchase": null, "combined": null },
+      "quarterRevenue": 92279,
+      "cloud": { "label": "Azure", "revenue": null, "growthPct": 48 },
+      "note": "債務含一年內到期。10-Q 未查到採購承諾金額。",
+      "sources": [
+        { "label": "財報", "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast" },
+        { "label": "10-Q", "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm" }
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google（Alphabet）",
+      "nextReport": null,
+      "quarters": [
+        { "periodEnd": "2025-09-30", "months": 3, "ocf": 48414, "capex": 23953, "customerPrepayments": 0 },
+        { "periodEnd": "2025-12-31", "months": 3, "ocf": 52402, "capex": 27851, "customerPrepayments": 0 },
+        { "periodEnd": "2026-03-31", "months": 3, "ocf": 45790, "capex": 35674, "customerPrepayments": 0 },
+        { "periodEnd": "2026-06-30", "months": 3, "ocf": 39069, "capex": 44924, "customerPrepayments": 0 },
+        { "periodEnd": "2026-09-30", "months": 3, "ocf": 42290, "capex": 51355, "customerPrepayments": 0 }
+      ],
+      "balance": { "asOf": "2026-09-30", "cash": 265098, "debt": 125102, "priorDebt": { "asOf": "2025-12-31", "value": 46547 } },
+      "commitments": { "leasesNotCommenced": 130500, "purchase": 924400, "combined": null },
+      "quarterRevenue": 127577,
+      "cloud": { "label": "Google Cloud", "revenue": 30709, "growthPct": 103 },
+      "note": "債務僅長期部分。",
+      "sources": [
+        { "label": "財報", "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm" },
+        { "label": "10-Q", "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm" }
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "nextReport": null,
+      "quarters": [
+        { "periodEnd": "2025-09-30", "months": 3, "ocf": 29999, "capex": 19374, "customerPrepayments": 0 },
+        { "periodEnd": "2026-09-30", "months": 3, "ocf": 32786, "capex": 34906, "customerPrepayments": 0 }
+      ],
+      "balance": { "asOf": "2026-09-30", "cash": 82449, "debt": 80922, "priorDebt": { "asOf": "2025-12-31", "value": 58744 } },
+      "commitments": { "leasesNotCommenced": 355730, "purchase": 454520, "combined": null },
+      "quarterRevenue": 64601,
+      "cloud": null,
+      "note": "債務僅長期部分。資本支出含融資租賃本金。沒有雲端部門。",
+      "sources": [
+        { "label": "財報", "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm" },
+        { "label": "10-Q", "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm" }
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "nextReport": null,
+      "quarters": [
+        { "periodEnd": "2025-09-30", "months": 3, "ocf": 35525, "capex": 34228, "customerPrepayments": 0 },
+        { "periodEnd": "2026-09-30", "months": 3, "ocf": 42422, "capex": 75878, "customerPrepayments": 0 }
+      ],
+      "balance": { "asOf": "2026-09-30", "cash": 114226, "debt": 173125, "priorDebt": { "asOf": "2025-12-31", "value": 65648 } },
+      "commitments": { "leasesNotCommenced": 164922, "purchase": 254399, "combined": null },
+      "quarterRevenue": 201944,
+      "cloud": { "label": "AWS", "revenue": 45984, "growthPct": 39 },
+      "note": "債務僅長期部分。資本支出為扣除出售與補助後淨額。採購承諾為不動產設備加無條件採購。",
+      "sources": [
+        { "label": "財報", "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm" },
+        { "label": "10-Q", "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm" }
+      ]
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "nextReport": "2026-12-14",
+      "quarters": [
+        { "periodEnd": "2025-08-31", "months": 3, "ocf": 8140, "capex": 8502, "customerPrepayments": 0 },
+        { "periodEnd": "2025-11-30", "months": 3, "ocf": 2066, "capex": 12033, "customerPrepayments": 0 },
+        { "periodEnd": "2026-02-28", "months": 3, "ocf": 7151, "capex": 18635, "customerPrepayments": 0 },
+        { "periodEnd": "2026-05-31", "months": 3, "ocf": 14620, "capex": 16493, "customerPrepayments": 4592 },
+        { "periodEnd": "2026-08-31", "months": 3, "ocf": 23103, "capex": 28499, "customerPrepayments": 11363 }
+      ],
+      "balance": { "asOf": "2026-08-31", "cash": 37077, "debt": 125337, "priorDebt": { "asOf": "2026-05-31", "value": 129541 } },
+      "commitments": { "leasesNotCommenced": 288000, "purchase": 34150, "combined": null },
+      "quarterRevenue": 19345,
+      "cloud": { "label": "雲端基建", "revenue": 7400, "growthPct": 121 },
+      "note": "債務含一年內到期。雲端基建營收取自次級來源。",
+      "sources": [
+        { "label": "財報", "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526387905/orcl-ex99_1.htm" },
+        { "label": "10-Q", "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526389274/orcl-20260831.htm" }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "nextReport": null,
+      "quarters": [
+        { "periodEnd": "2025-09-30", "months": 9, "ocf": -2024, "capex": 111, "customerPrepayments": 0 },
+        { "periodEnd": "2026-09-30", "months": 9, "ocf": 6569, "capex": 925, "customerPrepayments": 0 }
+      ],
+      "balance": { "asOf": "2026-09-30", "cash": 131845, "debt": 130502, "priorDebt": { "asOf": "2025-12-31", "value": 41677 } },
+      "commitments": { "leasesNotCommenced": null, "purchase": null, "combined": 900900 },
+      "quarterRevenue": 16956,
+      "cloud": { "label": "全公司（純 AI）", "revenue": 16956, "growthPct": 1127 },
+      "note": "現金流為前三季累計。債務是可轉債，S-1 假設上市時轉股。承諾總額含 9/30 之後新增。",
+      "sources": [
+        { "label": "S-1/A", "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm" }
+      ]
+    }
+  ]
+}
