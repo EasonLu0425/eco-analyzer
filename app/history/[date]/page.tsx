@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -8,20 +10,11 @@ import { SentimentMeter } from '@/components/dashboard/SentimentMeter'
 import { HeadlineList } from '@/components/dashboard/HeadlineList'
 import { SessionNewsPanel } from '@/components/dashboard/SessionNewsPanel'
 import { getNewsForDate } from '@/lib/news-store'
-import type { AnalysisReport } from '@/types'
-
-async function getReport(date: string): Promise<AnalysisReport | null> {
-  try {
-    const base = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000'
-    const res = await fetch(`${base}/api/reports?date=${date}`, { next: { revalidate: 300 } })
-    if (!res.ok) return null
-    return (await res.json()).data ?? null
-  } catch { return null }
-}
+import { getReportByDate } from '@/lib/report-store'
 
 export default async function ReportPage({ params }: { params: Promise<{ date: string }> }) {
   const { date } = await params
-  const report = await getReport(date)
+  const report = getReportByDate(date)
   if (!report) notFound()
 
   const dateLabel = new Date(report.date).toLocaleDateString('zh-TW', {

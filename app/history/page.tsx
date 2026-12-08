@@ -1,8 +1,11 @@
 export const dynamic = 'force-dynamic'
 
 import { SentimentChart } from '@/components/history/SentimentChart'
-import type { AnalysisReport, PaginatedReports } from '@/types'
+import { getReports } from '@/lib/report-store'
+import type { AnalysisReport } from '@/types'
 import Link from 'next/link'
+
+const HISTORY_LIMIT = 60
 
 const SIG: Record<string, { label: string; colorClass: string }> = {
   'strong-buy':   { label: '強力買進', colorClass: 'text-buy' },
@@ -10,14 +13,6 @@ const SIG: Record<string, { label: string; colorClass: string }> = {
   'hold':         { label: '觀望',    colorClass: 'text-hold' },
   'avoid':        { label: '避開',    colorClass: 'text-avoid' },
   'strong-avoid': { label: '強烈避開', colorClass: 'text-avoid' },
-}
-
-async function getReports(): Promise<PaginatedReports | null> {
-  try {
-    const base = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000'
-    const res = await fetch(`${base}/api/reports?limit=60`, { next: { revalidate: 300 } })
-    return (await res.json()).data ?? null
-  } catch { return null }
 }
 
 function Row({ r }: { r: AnalysisReport }) {
@@ -37,10 +32,10 @@ function Row({ r }: { r: AnalysisReport }) {
   )
 }
 
-export default async function HistoryPage() {
-  const data = await getReports()
+export default function HistoryPage() {
+  const data = getReports(1, HISTORY_LIMIT)
 
-  if (!data || data.reports.length === 0) {
+  if (data.reports.length === 0) {
     return (
       <div>
         <h1 className="text-xl font-semibold tracking-tight mb-8">歷史記錄</h1>

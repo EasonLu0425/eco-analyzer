@@ -25,19 +25,10 @@ import { getSeries } from '@/lib/macro-store'
 import { getLatestWatchSignals, revenueSignal } from '@/lib/watch-signals'
 import { AllocationPanel } from '@/components/portfolio/AllocationPanel'
 import { getAllocationAdvice } from '@/lib/allocation-advice'
-import type { AnalysisReport } from '@/types'
+import { getLatestReport } from '@/lib/report-store'
 
 const ALL_HISTORY = 100000   // price-store limit large enough to mean "every bar"
 const INDICATOR_DAYS = 90
-
-async function getLatestReport(): Promise<AnalysisReport | null> {
-  try {
-    const base = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000'
-    const res = await fetch(`${base}/api/reports?latest=true`, { next: { revalidate: 300 } })
-    const json = await res.json()
-    return json.data ?? null
-  } catch { return null }
-}
 
 function DashboardSkeleton() {
   return (
@@ -52,8 +43,8 @@ function DashboardSkeleton() {
   )
 }
 
-async function DashboardContent() {
-  const report = await getLatestReport()
+function DashboardContent() {
+  const report = getLatestReport()
   const longHistory = getPriceHistory('0050.TW', ALL_HISTORY)
   const priceRecords = longHistory.slice(-INDICATOR_DAYS)
   const indicators = computeIndicators(priceRecords, '0050.TW')
