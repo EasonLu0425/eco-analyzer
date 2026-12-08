@@ -43,9 +43,9 @@ export function isSameOrigin(request: Pick<NextRequest, 'headers'>): boolean {
   }
 }
 
-export async function readJson(request: { text: () => Promise<string> }): Promise<unknown> {
+export async function readJson(request: { text: () => Promise<string> }, maxChars = MAX_BODY_CHARS): Promise<unknown> {
   const text = await request.text()
-  if (text.length > MAX_BODY_CHARS) throw new InputError('請求內容過大')
+  if (text.length > maxChars) throw new InputError('請求內容過大')
   try {
     return JSON.parse(text)
   } catch {

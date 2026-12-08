@@ -6,7 +6,8 @@
 import type Database from 'better-sqlite3'
 import { getPortfolioDb } from './portfolio-db'
 import {
-  InputError, MAX_MONEY, applyTrade, cashDelta, parseHoldingInput, parseMoney, parseTradeInput, type Position, type Trade,
+  InputError, MAX_MONEY, applyTrade, cashDelta, parseHoldingInput, parseHoldingsBatch, parseMoney, parseTradeInput,
+  type Position, type Trade,
 } from './portfolio'
 
 const CASH_KEY = 'cash'
@@ -71,6 +72,31 @@ export function setHolding(input: unknown, db?: Database.Database): Position {
   const position = parseHoldingInput(input)
   upsertHolding(position, dbOrDefault(db))
   return position
+}
+
+/** Overwrite several holdings at once. All or nothing: one bad entry saves none of them. */
+export function setHoldings(input: unknown, db?: Database.Database): Position[] {
+  const d = dbOrDefault(db)
+  const positions = parseHoldingsBatch(input)
+  d.transaction(() => positions.forEach(p => upsertHolding(p, d)))()
+  return positions
+}
+
+export interface Quote {
+  date: string
+  close: number
+}
+
+export function saveQuote(ticker: string, quote: Quote, db?: Database.Database): void {
+  dbOrDefault(db).prepare(
+    `INSERT INTO quotes (ticker, date, close, fetched_at) VALUES (?, ?, ?, ?)
+     ON CONFLICT(ticker) DO UPDATE SET date = excluded.date, close = excluded.close, fetched_at = excluded.fetched_at`,
+  ).run(ticker, quote.date, quote.close, new Date().toISOString())
+}
+
+export function getQuote(ticker: string, db?: Database.Database): Quote | null {
+  const row = dbOrDefault(db).prepare('SELECT date, close FROM quotes WHERE ticker = ?').get(ticker) as Quote | undefined
+  return row ?? null
 }
 
 export function removeHolding(ticker: string, db?: Database.Database): void {

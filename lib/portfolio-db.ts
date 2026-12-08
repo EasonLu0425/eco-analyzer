@@ -48,6 +48,15 @@ export function runPortfolioMigrations(db: Database.Database): void {
     );
     CREATE INDEX IF NOT EXISTS idx_trades_date ON trades(date DESC, id DESC);
 
+    -- Latest daily close of held tickers the main database does not track (individual stocks).
+    -- Kept here, not in the committed main database, so the price list does not reveal what is held.
+    CREATE TABLE IF NOT EXISTS quotes (
+      ticker     TEXT PRIMARY KEY,
+      date       TEXT NOT NULL,   -- YYYY-MM-DD of the close
+      close      REAL NOT NULL,
+      fetched_at TEXT NOT NULL    -- ISO-8601
+    );
+
     -- Key/value settings; 'cash' is the available budget in whole NT$.
     CREATE TABLE IF NOT EXISTS settings (
       key   TEXT PRIMARY KEY,

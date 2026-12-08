@@ -7,6 +7,7 @@ import type Database from 'better-sqlite3'
 import type { ETFSignal } from '@/types'
 import { getCycleSnapshot } from './cycle/current'
 import { getDb } from './db'
+import { latestHoldingPrice } from './holding-price'
 import { getPortfolio } from './portfolio-store'
 import { getPriceHistory } from './price-store'
 import { getLatestReport } from './report-store'
@@ -69,8 +70,8 @@ export function getAllocationAdvice(db?: Database.Database, portfolioDb?: Databa
 
   const priceDates: Record<string, string> = {}
   const positions = portfolio.holdings.map(h => {
-    const latest = getPriceHistory(h.ticker, 1, d)[0]
-    if (latest?.close != null) priceDates[h.ticker] = latest.date
+    const latest = latestHoldingPrice(h.ticker, d, portfolioDb)
+    if (latest) priceDates[h.ticker] = latest.date
     return { ...h, price: latest?.close ?? null }
   })
 

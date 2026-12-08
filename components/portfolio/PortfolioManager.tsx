@@ -2,17 +2,10 @@
 
 import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { px, signedPct, twd } from './format'
-
-export interface HoldingRow {
-  ticker: string
-  shares: number
-  avgCost: number
-  price: number | null
-  marketValue: number | null
-  pnl: number | null
-  pnlPct: number | null
-}
+import { normalizeTicker, type Position } from '@/lib/portfolio'
+import { twd } from './format'
+import { HoldingsSection, type HoldingRow } from './HoldingsSection'
+import { BTN, FIELD, LABEL } from './styles'
 
 export interface TradeRow {
   id: number
@@ -31,14 +24,15 @@ interface Props {
   tickers: readonly string[]
 }
 
-const FIELD = 'w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 font-mono text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-400 focus:outline-none'
-const BTN = 'rounded border border-zinc-600 px-3 py-1.5 font-mono text-xs text-zinc-200 hover:bg-zinc-800 disabled:opacity-40'
-const LABEL = 'mb-1 block font-mono text-[10px] text-zinc-500'
-
 /** Fixed to Taipei time so server render and browser agree on the date (no hydration mismatch). */
 const localToday = (): string => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' })
 
-async function send(method: string, url: string, body?: unknown): Promise<string | null> {
+interface SendResult {
+  error: string | null
+  data: unknown
+}
+
+async function send(method: string, url: string, body?: unknown): Promise<SendResult> {
   try {
     const res = await fetch(url, {
       method,
@@ -46,22 +40,41 @@ async function send(method: string, url: string, body?: unknown): Promise<string
       body: body === undefined ? undefined : JSON.stringify(body),
     })
     const json = await res.json().catch(() => null)
-    if (res.ok && json?.success) return null
-    return json?.error ?? `請求失敗（${res.status}）`
+    if (res.ok && json?.success) return { error: null, data: json.data }
+    return { error: json?.error ?? `請求失敗（${res.status}）`, data: null }
   } catch {
-    return '網路錯誤，請稍後再試'
+    return { error: '網路錯誤，請稍後再試', data: null }
   }
+}
+
+/** Tickers the holdings API could not find a price for (from its `missingQuotes` field). */
+function missingQuotes(data: unknown): string[] {
+  const list = (data as { missingQuotes?: unknown } | null)?.missingQuotes
+  return Array.isArray(list) ? list.filter((t): t is string => typeof t === 'string') : []
+}
+
+type Message = { kind: 'ok' | 'warn' | 'error'; text: string }
+
+const MESSAGE_COLOR: Record<Message['kind'], string> = {
+  ok: 'text-emerald-400',
+  warn: 'text-amber-400',
+  error: 'text-rose-400',
+}
+
+/** Success message for a holdings save, or a warning naming tickers that got no price. */
+function holdingsSaved(count: number, data: unknown): Message {
+  const missing = missingQuotes(data)
+  const saved = `已儲存 ${count} 筆庫存（不影響預算）`
+  if (missing.length === 0) return { kind: 'ok', text: saved }
+  return { kind: 'warn', text: `${saved}；查不到報價：${missing.join('、')}（上櫃股請改用 .TWO，或確認代號）` }
 }
 
 export function PortfolioManager({ cash, holdings, trades, tickers }: Props) {
   const router = useRouter()
-  const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
+  const [message, setMessage] = useState<Message | null>(null)
   const [busy, setBusy] = useState(false)
 
   const [amount, setAmount] = useState('')
-  const [hTicker, setHTicker] = useState(tickers[0] ?? '')
-  const [hShares, setHShares] = useState('')
-  const [hCost, setHCost] = useState('')
   const [tTicker, setTTicker] = useState(tickers[0] ?? '')
   const [tSide, setTSide] = useState<'buy' | 'sell'>('buy')
   const [tShares, setTShares] = useState('')
@@ -69,18 +82,20 @@ export function PortfolioManager({ cash, holdings, trades, tickers }: Props) {
   const [tFee, setTFee] = useState('')
   const [tDate, setTDate] = useState(localToday)
 
-  async function run(action: () => Promise<string | null>, success: string, after?: () => void) {
+  /** Runs a request; returns true on success. `success` may depend on the response data. */
+  async function run(action: () => Promise<SendResult>, success: string | ((data: unknown) => Message), after?: () => void): Promise<boolean> {
     setBusy(true)
     setMessage(null)
-    const error = await action()
+    const { error, data } = await action()
     setBusy(false)
     if (error) {
       setMessage({ kind: 'error', text: error })
-      return
+      return false
     }
-    setMessage({ kind: 'ok', text: success })
+    setMessage(typeof success === 'string' ? { kind: 'ok', text: success } : success(data))
     after?.()
     router.refresh()
+    return true
   }
 
   const num = (v: string): number => (v.trim() === '' ? Number.NaN : Number(v))
@@ -93,35 +108,29 @@ export function PortfolioManager({ cash, holdings, trades, tickers }: Props) {
     return run(request, '預算已更新', () => setAmount(''))
   }
 
-  const saveHolding = (e: FormEvent) => {
-    e.preventDefault()
-    return run(
-      () => send('PUT', '/api/portfolio/holdings', { ticker: hTicker.trim().toUpperCase(), shares: num(hShares), avgCost: hShares === '0' ? 0 : num(hCost) }),
-      '庫存已儲存（不影響預算）',
-      () => { setHShares(''); setHCost('') },
-    )
-  }
+  const saveHoldings = (holdings: Position[]) =>
+    run(() => send('PUT', '/api/portfolio/holdings', holdings), data => holdingsSaved(holdings.length, data))
 
   const saveTrade = (e: FormEvent) => {
     e.preventDefault()
     return run(
       () => send('POST', '/api/portfolio/trades', {
-        ticker: tTicker.trim().toUpperCase(), side: tSide, shares: num(tShares), price: num(tPrice), fee: tFee.trim() === '' ? 0 : num(tFee), date: tDate,
+        ticker: normalizeTicker(tTicker), side: tSide, shares: num(tShares), price: num(tPrice), fee: tFee.trim() === '' ? 0 : num(tFee), date: tDate,
       }),
-      '交易已記錄，庫存與預算已同步更新',
+      data => {
+        const missing = missingQuotes(data)
+        const text = '交易已記錄，庫存與預算已同步更新'
+        return missing.length === 0
+          ? { kind: 'ok', text }
+          : { kind: 'warn', text: `${text}；查不到 ${missing.join('、')} 的報價（上櫃股請改用 .TWO）` }
+      },
       () => { setTShares(''); setTPrice(''); setTFee('') },
     )
   }
 
-  const removeRow = (ticker: string) => {
+  const removeHolding = (ticker: string) => {
     if (!window.confirm(`移除 ${ticker}？股數與成本會被刪除，預算不會變動。`)) return
-    return run(() => send('DELETE', `/api/portfolio/holdings?ticker=${encodeURIComponent(ticker)}`), `已移除 ${ticker}`)
-  }
-
-  const editRow = (h: HoldingRow) => {
-    setHTicker(h.ticker)
-    setHShares(String(h.shares))
-    setHCost(h.shares > 0 ? String(h.avgCost) : '')
+    run(() => send('DELETE', `/api/portfolio/holdings?ticker=${encodeURIComponent(ticker)}`), `已移除 ${ticker}`)
   }
 
   return (
@@ -130,7 +139,7 @@ export function PortfolioManager({ cash, holdings, trades, tickers }: Props) {
 
       <div role="status" aria-live="polite" className="min-h-5">
         {message && (
-          <p className={`font-mono text-xs ${message.kind === 'ok' ? 'text-emerald-400' : 'text-rose-400'}`}>{message.text}</p>
+          <p className={`font-mono text-xs ${MESSAGE_COLOR[message.kind]}`}>{message.text}</p>
         )}
       </div>
 
@@ -148,49 +157,7 @@ export function PortfolioManager({ cash, holdings, trades, tickers }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="holdings-h" className="space-y-3">
-        <h2 id="holdings-h" className="font-mono text-xs text-ghost">庫存與成本</h2>
-        {holdings.length === 0 ? (
-          <p className="text-sm text-dim">還沒有庫存。輸入你目前持有的股數與平均成本；股數填 0 代表只關注、尚未持有。</p>
-        ) : (
-          <ul className="divide-y divide-zinc-800 rounded bg-zinc-900">
-            {holdings.map(h => (
-              <li key={h.ticker} className="grid grid-cols-1 gap-2 p-3 sm:grid-cols-[6rem_1fr_auto] sm:items-center">
-                <span className="font-mono text-sm text-zinc-200">{h.ticker}</span>
-                <span className="font-mono text-xs leading-relaxed text-zinc-400">
-                  {h.shares.toLocaleString('en-US')} 股 · 成本 {h.avgCost || '—'}
-                  {h.price != null && <> · 現價 {px(h.price)}</>}
-                  {h.marketValue != null && <> · 市值 {twd(h.marketValue)}</>}
-                  {h.pnl != null && h.pnlPct != null && (
-                    <span className={h.pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}> · 損益 {twd(h.pnl)}（{signedPct(h.pnlPct)}）</span>
-                  )}
-                </span>
-                <span className="flex gap-2">
-                  <button type="button" className={BTN} aria-label={`編輯 ${h.ticker}`} onClick={() => editRow(h)}>編輯</button>
-                  <button type="button" className={BTN} aria-label={`移除 ${h.ticker}`} disabled={busy} onClick={() => removeRow(h.ticker)}>移除</button>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <form onSubmit={saveHolding} className="grid grid-cols-2 items-end gap-2 sm:grid-cols-[1fr_1fr_1fr_auto]">
-          <div>
-            <label htmlFor="h-ticker" className={LABEL}>代號</label>
-            <input id="h-ticker" list="tickers" required className={FIELD} value={hTicker} onChange={e => setHTicker(e.target.value)} />
-          </div>
-          <div>
-            <label htmlFor="h-shares" className={LABEL}>持有股數</label>
-            <input id="h-shares" inputMode="numeric" required className={FIELD} value={hShares} onChange={e => setHShares(e.target.value)} placeholder="1000" />
-          </div>
-          <div>
-            <label htmlFor="h-cost" className={LABEL}>平均成本（每股）</label>
-            <input id="h-cost" inputMode="decimal" className={FIELD} value={hCost} onChange={e => setHCost(e.target.value)} placeholder="58.5" />
-          </div>
-          <button type="submit" className={BTN} disabled={busy}>儲存庫存</button>
-        </form>
-        <p className="text-xs text-zinc-500">直接輸入庫存只會覆蓋股數與成本，不會動到預算。</p>
-      </section>
+      <HoldingsSection holdings={holdings} isBusy={busy} onSave={saveHoldings} onRemove={removeHolding} />
 
       <section aria-labelledby="trade-h" className="space-y-3">
         <h2 id="trade-h" className="font-mono text-xs text-ghost">記錄一筆買賣</h2>

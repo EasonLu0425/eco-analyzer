@@ -83,6 +83,90 @@ export function parseHoldingInput(input: unknown): Position {
   return { ticker, shares, avgCost }
 }
 
+/** Most holdings accepted in one batch save. */
+export const MAX_BATCH_HOLDINGS = 200
+
+const BARE_CODE = /^[0-9]{4,6}[A-Z]?$/
+
+/**
+ * Upper-cases and trims what the user typed; a bare code like "2330" becomes "2330.TW".
+ * TPEx/OTC stocks must be typed with ".TWO" (e.g. "6488.TWO"): the suffix cannot be guessed.
+ */
+export function normalizeTicker(raw: string): string {
+  const t = raw.trim().toUpperCase()
+  return BARE_CODE.test(t) ? `${t}.TW` : t
+}
+
+function rejectDuplicates(positions: readonly Position[]): void {
+  const seen = new Set<string>()
+  for (const p of positions) {
+    if (seen.has(p.ticker)) throw new InputError(`${p.ticker} 重複出現，每個代號只能一筆`)
+    seen.add(p.ticker)
+  }
+}
+
+/** Validates a list of holdings saved together. All must be valid, with no repeated ticker. */
+export function parseHoldingsBatch(input: unknown): Position[] {
+  if (!Array.isArray(input) || input.length === 0) throw new InputError('庫存清單不能是空的')
+  if (input.length > MAX_BATCH_HOLDINGS) throw new InputError(`一次最多 ${MAX_BATCH_HOLDINGS} 筆`)
+  const positions = input.map((item, i) => {
+    try {
+      return parseHoldingInput(item)
+    } catch (err) {
+      if (err instanceof InputError) throw new InputError(`第 ${i + 1} 筆：${err.message}`)
+      throw err
+    }
+  })
+  rejectDuplicates(positions)
+  return positions
+}
+
+/** One editable row of the holdings form: raw text as typed. `id` is a stable React key. */
+export interface HoldingDraft {
+  id: number
+  ticker: string
+  shares: string
+  cost: string
+}
+
+export interface DraftValidation {
+  holdings: Position[]
+  errors: Record<number, string>   // keyed by draft id
+}
+
+const isBlankDraft = (d: HoldingDraft): boolean => [d.ticker, d.shares, d.cost].every(v => v.trim() === '')
+
+/** Typed number; thousands separators allowed ("1,000"). Blank -> NaN so validation reports it. */
+const draftNumber = (v: string): number => {
+  const t = v.trim().replace(/[,，]/g, '')
+  return t === '' ? Number.NaN : Number(t)
+}
+
+/**
+ * Validates the rows of the holdings form. Fully blank rows are ignored. Each bad row gets its own
+ * message so the form can show it next to that row; a repeated ticker is reported on the later row.
+ */
+export function validateHoldingDrafts(drafts: readonly HoldingDraft[]): DraftValidation {
+  const holdings: Position[] = []
+  const errors: Record<number, string> = {}
+  const seen = new Set<string>()
+  for (const d of drafts) {
+    if (isBlankDraft(d)) continue
+    try {
+      const p = parseHoldingInput({ ticker: normalizeTicker(d.ticker), shares: draftNumber(d.shares), avgCost: draftNumber(d.cost) })
+      if (seen.has(p.ticker)) {
+        errors[d.id] = `${p.ticker} 重複了，同一檔只能一列`
+        continue
+      }
+      seen.add(p.ticker)
+      holdings.push(p)
+    } catch (err) {
+      errors[d.id] = err instanceof Error ? err.message : '無法解析'
+    }
+  }
+  return { holdings, errors }
+}
+
 export function parseTradeInput(input: unknown): Trade {
   if (!isRecord(input)) throw new InputError('交易必須是物件')
   const ticker = parseTicker(input.ticker)

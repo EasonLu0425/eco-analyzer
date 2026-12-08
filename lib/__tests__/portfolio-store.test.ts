@@ -2,7 +2,8 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import Database from 'better-sqlite3'
 import { runPortfolioMigrations } from '@/lib/portfolio-db'
 import {
-  adjustCash, getCash, getHoldings, getPortfolio, getTrades, recordTrade, removeHolding, setCash, setHolding,
+  adjustCash, getCash, getHoldings, getPortfolio, getQuote, getTrades, recordTrade, removeHolding, saveQuote, setCash,
+  setHolding, setHoldings,
 } from '@/lib/portfolio-store'
 
 let db: Database.Database
@@ -124,5 +125,38 @@ describe('getPortfolio', () => {
     setCash(500, db)
     setHolding({ ticker: '0050.TW', shares: 1, avgCost: 60 }, db)
     expect(getPortfolio(db)).toEqual({ cash: 500, holdings: [{ ticker: '0050.TW', shares: 1, avgCost: 60 }] })
+  })
+})
+
+describe('setHoldings', () => {
+  it('saves many holdings and overwrites existing ones, leaving cash alone', () => {
+    setCash(1_000, db)
+    setHolding({ ticker: '0050.TW', shares: 1, avgCost: 60 }, db)
+    setHoldings([
+      { ticker: '0050.TW', shares: 2000, avgCost: 62.5 },
+      { ticker: '2330.TW', shares: 1000, avgCost: 580 },
+    ], db)
+    expect(getHoldings(db)).toEqual([
+      { ticker: '0050.TW', shares: 2000, avgCost: 62.5 },
+      { ticker: '2330.TW', shares: 1000, avgCost: 580 },
+    ])
+    expect(getCash(db)).toBe(1_000)
+  })
+
+  it('saves nothing when one entry is bad', () => {
+    expect(() => setHoldings([
+      { ticker: '2330.TW', shares: 1000, avgCost: 580 },
+      { ticker: '2317.TW', shares: -1, avgCost: 180 },
+    ], db)).toThrow(/第 2 筆/)
+    expect(getHoldings(db)).toEqual([])
+  })
+})
+
+describe('quotes', () => {
+  it('stores the latest close per ticker', () => {
+    expect(getQuote('2330.TW', db)).toBeNull()
+    saveQuote('2330.TW', { date: '2026-11-19', close: 1000 }, db)
+    saveQuote('2330.TW', { date: '2026-11-20', close: 980 }, db)
+    expect(getQuote('2330.TW', db)).toEqual({ date: '2026-11-20', close: 980 })
   })
 })

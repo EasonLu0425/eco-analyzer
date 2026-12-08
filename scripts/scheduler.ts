@@ -4,6 +4,7 @@ import { randomUUID } from 'crypto'
 import { collectNews } from './collectors/index.js'
 import { analyzeNews } from './analyzers/index.js'
 import { updatePrices } from './prices/index.js'
+import { refreshAllHoldingQuotes } from './prices/holding-quotes.js'
 import { getDb } from '../lib/db.js'
 import { saveReport, getReportByDate } from '../lib/report-store.js'
 import { getPriceHistory } from '../lib/price-store.js'
@@ -26,6 +27,7 @@ async function runDailyPipeline() {
   // Step 1: 更新價格資料
   console.log('[1/4] 更新價格資料...')
   await updatePrices(db)
+  await refreshAllHoldingQuotes()
   console.log('[1/4] 價格更新完成')
 
   // Step 2: 蒐集新聞
