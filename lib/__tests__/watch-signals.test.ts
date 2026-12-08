@@ -133,8 +133,19 @@ describe('watch signal storage', () => {
     expect(getLatestWatchSignals(db)).toEqual([])
   })
 
-  it('exposes the three qualitative keys', () => {
-    expect([...WATCH_KEYS].sort()).toEqual(['cowos-capacity', 'hyperscaler-capex', 'power-supply'])
+  it('exposes the demand-side and financing-side qualitative keys', () => {
+    expect([...WATCH_KEYS].sort()).toEqual([
+      'ai-credit-stress', 'amazon-credit', 'anthropic-funding', 'anthropic-growth', 'cowos-capacity',
+      'google-credit', 'hyperscaler-capex', 'meta-credit', 'microsoft-credit', 'nvidia-guarantee',
+      'openai-funding', 'power-supply',
+    ])
+  })
+
+  it('accepts a financing-side signal end to end', () => {
+    saveWatchSignals('2026-11-23', [
+      { key: 'ai-credit-stress', status: 'improving', note: 'Oracle 稱 OpenAI 合約資金已到位', source: '甲骨文稱OpenAI合約資金到位' },
+    ], db)
+    expect(getLatestWatchSignals(db)[0]).toMatchObject({ key: 'ai-credit-stress', status: 'improving' })
   })
 })
 

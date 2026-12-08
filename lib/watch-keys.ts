@@ -1,6 +1,21 @@
 /** Pure constants and date helpers for watch signals; safe to import from client or server code (no DB). */
 
-export const WATCH_KEYS = ['hyperscaler-capex', 'cowos-capacity', 'power-supply'] as const
+export const WATCH_KEYS = [
+  // Demand side: is AI infrastructure demand still outrunning supply?
+  'hyperscaler-capex',
+  'cowos-capacity',
+  'power-supply',
+  'anthropic-growth',
+  // Financing side: can the buyers keep paying for what they committed to?
+  'openai-funding',
+  'anthropic-funding',
+  'google-credit',
+  'amazon-credit',
+  'meta-credit',
+  'microsoft-credit',
+  'ai-credit-stress',
+  'nvidia-guarantee',
+] as const
 export type WatchKey = (typeof WATCH_KEYS)[number]
 
 export const WATCH_STATUSES = ['improving', 'steady', 'weakening'] as const

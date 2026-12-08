@@ -166,8 +166,19 @@ null 時標注「相關性資料不足」。
 | `hyperscaler-capex` | 微軟、Google、Meta、亞馬遜等雲端大廠的資本支出指引 | 上調、維持高成長 | 下修、放緩、暫停 |
 | `cowos-capacity` | CoWoS 先進封裝的產能與交期 | 產能仍吃緊、持續擴產（需求大於供給） | 交期明顯縮短、產能閒置、訂單遞延 |
 | `power-supply` | 備轉容量率、電價審議、新增機組或核電重啟 | 供電改善、電價維持穩定 | 備轉率告急、限電、大幅漲價 |
+| `anthropic-growth` | Anthropic 的營收、run-rate、消費量成長與毛利（財報、S-1、公司表態） | 成長加速或優於預期 | 成長減速、下修財測、毛利下滑、大客戶流失 |
+| `openai-funding` | OpenAI 的新一輪融資、估值、IPO 時程、算力承諾增減 | 融資完成且估值持平或上調、IPO 時程明確 | 折價融資、IPO 延後、縮減承諾、公開表示難以履約 |
+| `anthropic-funding` | Anthropic 的股權融資、舉債、估值、IPO 時程、算力承諾與付款能力（營收成長記在 `anthropic-growth`） | 融資完成且估值持平或上調、舉債條件改善、IPO 時程明確 | 折價融資、IPO 延後、舉債成本上升、縮減承諾、公開表示難以履約 |
+| `google-credit` | Google／Alphabet 的發債、評等、利差、自由現金流、雲端與 AI 營收獲利 | 認購踴躍或利差收斂、評等或展望上調、現金流或營收獲利優於預期 | 降評或展望轉負、利差擴大、認購冷淡、自由現金流惡化、營收獲利不如預期 |
+| `amazon-credit` | 亞馬遜的發債、評等、利差、自由現金流、AWS 與 AI 營收獲利 | 同 `google-credit` | 同 `google-credit` |
+| `meta-credit` | Meta 的發債（含表外融資、合資案舉債）、評等、利差、自由現金流、營收獲利 | 同 `google-credit` | 同 `google-credit` |
+| `microsoft-credit` | 微軟的發債、評等、利差、自由現金流、Azure 與 AI 營收獲利 | 同 `google-credit` | 同 `google-credit` |
+| `ai-credit-stress` | Oracle 與新雲端業者（CoreWeave、Lambda、Nscale 等）的評等、利差、籌資、客戶砍單、GPU 抵押貸款 | 籌資順利、評等或展望上調、利差收斂 | 降評、利差擴大、籌資受阻、客戶砍單、違約或貸款收緊 |
+| `nvidia-guarantee` | 輝達對客戶的租約擔保、殘值擔保、投資承諾與其被觸發的情形 | 擔保額度下降、客戶取得信評而解除擔保、租約按期付款 | 擔保被觸發、擔保或投資承諾增加、租約被重談、客戶延遲付款 |
 
 - 當日新聞沒有明確提到的項目**整項略過**，不要填「持平」湊數（沒有紀錄代表沒消息，不是沒變化）。
+- 四家雲端大廠的 `*-credit`：資本支出指引仍記在 `hyperscaler-capex`，這裡只看債務與收益。只公告發債計畫或金額、沒有認購、定價、評等資訊時記 `steady`
+  （首次紀錄也一樣），金額寫進 `note`。同一天好壞並存時，`note` 兩邊都寫，狀態以評等、利差、現金流為準。
 - **判斷基準是「相對上次紀錄的變化」**，不是消息本身好不好：先呼叫 `getLatestWatchSignals()` 讀出各 key 上次的狀態與 `note`，
   再比較今天的具體消息。比上次更好 → `improving`；比上次更差 → `weakening`；
   新消息重申原有狀態、沒有變化 → `steady`。該 key 從未有紀錄時，以消息本身的方向定 `improving` / `weakening`。

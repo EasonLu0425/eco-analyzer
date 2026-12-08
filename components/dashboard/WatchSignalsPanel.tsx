@@ -5,6 +5,15 @@ const KEY_LABEL: Record<WatchKey, string> = {
   'hyperscaler-capex': '雲端大廠資本支出',
   'cowos-capacity': 'CoWoS 先進封裝產能',
   'power-supply': '電力供給與電價',
+  'anthropic-growth': 'Anthropic 營收成長',
+  'openai-funding': 'OpenAI 融資與 IPO',
+  'anthropic-funding': 'Anthropic 融資與債務',
+  'google-credit': 'Google 債務與收益',
+  'amazon-credit': 'Amazon 債務與收益',
+  'meta-credit': 'Meta 債務與收益',
+  'microsoft-credit': 'Microsoft 債務與收益',
+  'ai-credit-stress': 'Oracle／新雲端信用',
+  'nvidia-guarantee': '輝達租約擔保',
 }
 
 const STATUS_LABEL: Record<WatchStatus, string> = { improving: '轉強', steady: '持平', weakening: '轉弱' }
@@ -84,6 +93,7 @@ export function WatchSignalsPanel({ revenue, signals, today }: PanelProps) {
       </ul>
       <p className="text-xs leading-relaxed text-zinc-400">
         這些是 AI 資本支出論述的先行訊號，用來判斷長期趨勢有沒有轉折，不是買賣時點。
+        到「Anthropic 營收成長」為止看需求是否仍大於供給，之後各項看買單方的融資鏈是否撐得住（AI 泡沫風險集中在後者）。
         質性訊號由每日新聞判讀；新聞沒提到就不記錄，顯示的是最後一次有消息的狀態與日期，超過 30 天會變淡。
       </p>
     </div>

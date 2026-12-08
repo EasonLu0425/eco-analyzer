@@ -13,4 +13,6 @@ export const RSS_SOURCES: RssSource[] = [
 export const RELEVANCE_KEYWORDS = [
   '科技', 'ETF', '半導體', '聯準會', '利率', 'AI', '輝達', '台積電',
   '美股', '那斯達克', '標普', '科技股', 'NVIDIA', 'TSMC',
+  // Companies whose debt and returns are tracked as watch signals
+  '甲骨文', 'Oracle', 'Google', 'Alphabet', '亞馬遜', 'Amazon', 'Meta', '微軟', 'Microsoft', 'Anthropic',
 ]
