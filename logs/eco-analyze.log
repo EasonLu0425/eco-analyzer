@@ -3204,3 +3204,1345 @@ Warning: this sign-in can end at any time from now until 2026-11-13. Renewing it
 [check-missing-dates] 無缺漏，略過
 [check-missing-dates] 無缺漏，略過
 [check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-13
+[cron-eco-analyze] 2026-11-13T08:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-11-13. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+## eco-analyze（morning）完成
+
+只有今天缺報告，所以只產生了 1 份：
+
+| 日期 | 訊號 | 分數 |
+|---|---|---|
+| 2026-11-13 | **hold** | 4.8（前一日 5.5） |
+
+這份報告沒有回溯補漏日，也沒有靠價格趨勢頂替新聞的日期。
+
+**基本面：多空混雜**
+- 利多：鴻海 Q3 純益創單季新高（EPS 5.51）並上調展望，預期明年 AI 機櫃出貨高雙位數成長；應材營收年增 53%。
+- 利空：
+  - 黃仁勳辭職，輝達收跌 4.34%，台積電 ADR 跌近 2%。
+  - 美國傳將擴大晶片出口與遠端算力管制，範圍涵蓋星馬等 7 國。
+  - 10 年期美債殖利率連四升至 5.1%，美元創 19 個月高。
+
+**技術面：上升趨勢，位置未過熱，動能偏弱**
+- 0050 收 100.95，在 MA200（94.16）之上，MA60（107.28）向上。
+- RSI 42，布林位置 31%，MACD 柱為負（-0.52）。
+- 距 52 週高點回檔 13.2%。
+- 30 日跌 10.7%，90 日跌 9.2%。
+- 恐懼貪婪指數 50（neutral），與標普 30 日相關性 0.43（只有 25 筆資料）。
+
+依決策矩陣（基本面混雜）落在 hold 區間。
+
+**其他**
+- 價格最後一筆是 11/12 收盤，因為今天尚未開盤。
+- 新聞時窗保留 66 則，排除 0 則。
+- 長期觀察訊號（Step 2.7）今天沒有符合條件的具體消息，所以沒有寫入。
+- 暫時腳本（`tmp-missing-dates.ts`、`tmp-gather.ts`、`tmp-save.ts`）都已刪除。
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-16
+[cron-eco-analyze] 2026-11-16T09:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+**本次補齊 1 天：2026-11-16（morning）。** 儲存成功，缺漏檢查已無缺漏。
+
+| 日期 | 訊號 | 分數 |
+|---|---|---|
+| 2026-11-16 | hold | 4.8 |
+
+- **基本面（中性）：** 黃仁勳辭任衝擊輝達供應鏈情緒，但沒有具體訂單或財測變動。
+  - 偏多：創意營收年增 127%、台積電先進封裝擴產。
+  - 偏空：Fed 連續升息預期、高盛下調台股評級。
+- **技術面：** 0050 為 100.85。
+  - 趨勢：低於 MA60（107.3），高於 MA200（94.5）。
+  - 指標：RSI 43、MACD 柱為負，沒有過熱。
+  - 因此維持 hold，等 11/17 輝達財報。
+- **價格是盤中價：** 今日 0050 與 ^TWII 的價格是 09:30 的盤中價，不是收盤價。summary 已註明，下次 `fetch-prices` 會用收盤價覆蓋。
+- **新聞：** 本次蒐集 59 則，時效過濾後全數保留。
+- **長期觀察訊號：** 只記錄 `cowos-capacity` 為 improving。依據是台積電在中科廠區布建先進封裝產能。`hyperscaler-capex` 和 `power-supply` 沒有具體消息，所以略過。
+- **補漏範圍：** 補漏範圍內只有今天，沒有用 WebSearch 回溯的日期，也沒有以「價格趨勢為主」產生的報告。
+- **暫存腳本：** 已刪除。
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-17
+[cron-eco-analyze] 2026-11-17T09:30:01+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+本次補齊 1 天，日期是 2026-11-17（morning 時段）。除今天外，近 14 天內沒有缺漏日。
+
+| 日期 | 訊號 | 情緒分 |
+|---|---|---|
+| 2026-11-17 | hold | 4.3 |
+
+- **新聞**：蒐集 55 則，皆晚於上一時段，沒有排除。
+- **基本面**：中性。新聞集中在輝達執行長黃仁勳去職風波、費半 -5.28%、台積電 ADR -6.34% 和美國收緊 AI 算力管制，沒有訂單或財測數字變動。旺矽提到 CPO 需求，只算個股層級的利多。
+- **技術面**：以 11-16 收盤為基準，0050 收 96.45，貼近 MA200（94.48），低於 MA60（107.19）約 10%。RSI 37、布林位置 14%，偏超賣。
+- **今天盤中**：執行時是 09:30，台股開低逾 1200 點，後來國安基金護盤，指數急拉逾 1700 點。`priceTrends` 和技術指標都用 11-16 的實際收盤，今天的盤中價只寫在摘要裡。
+- **恐懼貪婪指數**：44，中性。
+- **長期觀察訊號**：今天新聞沒有具體的雲端大廠資本支出、CoWoS 或供電消息，所以沒有寫入新紀錄。
+- **清理**：暫時腳本 `tmp-gather.ts` 和 `tmp-save.ts` 已刪除。
+[check-missing-dates] 無缺漏，略過
+npm notice
+npm notice New major version of npm available! 11.16.0 -> 12.2.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.2
+npm notice To update run: npm install -g npm@12.2.2
+npm notice
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-18
+[cron-eco-analyze] 2026-11-18T09:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+2026-11-18 的 morning 報告已存入資料庫，這次只補了今天一天（缺漏日期陣列只有 `["2026-11-18"]`）。
+
+**2026-11-18：hold，情緒分 5.0**（前一日 4.0）
+
+- **新聞**：蒐集 61 則，時窗保留 61 則、排除 0 則。
+- **基本面偏多**：輝達 Q3 營收 1,158.4 億美元、年增 103%，Q4 財測上看 1,300 億美元，都優於預期。矽品與輝達簽約，先進封裝產能 2029 年中前擴至 3 倍；景碩獲輝達逾 10 億美元投資。
+- **技術面偏弱**：0050 收 94.6，剛跌破 MA200（94.72），也在 MA60（106.9）之下。距 252 日高點回檔約 18.7%。RSI 35.5，MACD 柱 -0.63，布林位置 14%。30 日跌 16.1%，90 日跌 8.2%。
+- **結論**：依決策矩陣，基本面偏多但跌破 MA200，給 hold，等趨勢轉強確認。
+- **風險**：
+  - 美國升級 AI 晶片遠端算力管制，恐造成台廠訂單遞延。
+  - 黃仁勳辭職後遭 SEC 調查，輝達治理有不確定性。
+  - AI 基建投資 2027 年可能觸頂，PCB／載板傳出降規砍單傳言。
+- **恐懼貪婪指數**：44（neutral）。
+- **長期觀察訊號**：寫入 `cowos-capacity`，狀態 `steady`。矽品擴產延續先進封裝需求大於供給的狀態，相對 11/16 的 improving 沒有新變化。`hyperscaler-capex` 和 `power-supply` 沒有具體消息，略過。
+
+注意事項：
+- `fetch-prices` 在台北時間約 09:30 執行，0050 的 11/18 價格是盤中價，報告 summary 已註明。收盤後的 `fetch-prices` 會覆寫成收盤價。
+- 兩個暫時腳本都已刪除。
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-19
+[cron-eco-analyze] 2026-11-19T09:30:01+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+補齊 1 天：**2026-11-19**（morning）。回溯補漏日：無。
+
+| 日期 | 訊號 | 情緒分 | 新聞數 |
+|---|---|---|---|
+| 2026-11-19 | **hold** | 4.5 | 48 |
+
+- **基本面中性。** 需求面偏多：輝達 Q3 與 Q4 財測優於預期，矽品與景碩擴充先進封裝、載板產能。但 Fed 會議紀錄偏鷹（不排除一次升息 2 碼）、輝達領導權不確定（穆迪下調信用展望），且外資連賣 15 日。
+- **技術面偏弱。** 0050 收 93.70，低於 MA200（94.83），MA60 約持平，距 252 日高點回檔 19.5%。RSI 33.9、布林位置 14%，雖近超賣，但在下跌趨勢中不視為買點。恐懼貪婪指數 41（neutral）。
+- **今日價格是盤中價。** 我在 09:30 執行，資料庫裡 11/19 那筆是未收盤的盤中價（成交量只有 11/18 的約 6%），已在 summary 註明。收盤後 `close` 時段會覆寫成收盤價。
+- **長期觀察訊號。** 寫入 `cowos-capacity`：`steady`，依據是景碩注資與矽品擴產，延續 11/18 的狀態。`hyperscaler-capex` 與 `power-supply` 今天沒有具體消息，所以略過。
+- **收尾。** 暫時腳本已刪除，缺漏日檢查回報「無缺漏」。
+
+這次沒有任何日期是以「價格趨勢為主」產生的。今天的新聞來自 RSS，沒有使用 WebSearch。
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-20
+[cron-eco-analyze] 2026-11-20T08:30:01+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+11/20 morning 報告已寫入，只缺今天，所以沒有補漏日。
+
+**本次處理：1 天**（2026-11-20，morning）
+- **2026-11-20 — avoid, 3.6 分**（前一天 11/19 是 hold 4.0）。45 則都是 RSS 即時新聞，不是靠價格趨勢補出來的。
+
+**判斷依據**
+- **基本面偏空：**
+  - Fed 理事巴爾、副主席傑佛森、古爾斯比連番暗示再升息，ECB 也說 12 月要升息。
+  - 集邦預估 NAND 明年 Q1 起轉跌。
+  - 美國收緊出口管制後，台積電暫停對部分中國客戶出貨；英特爾 18A 拿到五年期外部客戶長單。
+  - AI 伺服器廠存貨上升。
+  - 主要利多只有亞馬遜說 2027–29 年 AI 算力幾乎被訂光。
+- **技術面是下跌趨勢：** 0050 收 90.2，跌破 MA200（94.8），MA60 開始往下彎。RSI 30.2，布林位置 1.3%，MACD 柱 -0.89 且負值擴大。距 52 週高點回檔約 22.5%，近 30 日跌 19.7%。在下跌趨勢裡，超賣不算買點。
+- **隔夜行情：** 美股四大指數都跌超過 2%，台積電 ADR 跌 2.9%。今早日股、韓股重挫，韓股跌超過 4%。
+- **三檔 ETF 不同：** 00878 金融和傳產比重較高，30 日跌 14.4%，比 0050 的 19.7% 和 00692 的 20.3% 抗跌。
+- 恐懼貪婪指數 34（fear）。0050 與標普 30 日相關性 0.50。
+
+**長期觀察訊號：** 寫入 `hyperscaler-capex` 為 improving，根據是亞馬遜算力訂滿的表態。這是需求表態，不是明確的資本支出數字，所以這筆紀錄偏寬鬆。CoWoS 和供電今天沒有具體消息，所以沒記錄。
+
+摘要第一次存入時 131 字，超過 120 字上限，已縮成 120 字重存，報告 id 不變。暫時腳本都已刪除。
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-23
+[cron-eco-analyze] 2026-11-23T09:30:01+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+補齊 1 天（2026-11-23，`morning`），報告已寫入，無例外。
+
+| 日期 | 訊號 | 分數 | 備註 |
+|---|---|---|---|
+| 2026-11-23 | hold | 4.0 | 新聞 55 則，來自 RSS，非回溯搜尋 |
+
+**判斷依據**
+- **基本面混雜：** 需求面仍強，韓國 11 月前 20 天半導體出口年增 294%，奇鋐第三季獲利翻倍。但美國擴大 AI 管制，日本新雲端龍頭 Datasection 遭陸系客戶砍單，輝達也面臨調查，升息疑慮同步升溫。
+- **技術面為下跌趨勢：** 0050 收 85.05，跌破 MA200（94.96），MA60 仍向下。RSI 26.6、布林位置約 0.7%，雖然超賣，但下跌趨勢中的低 RSI 不視為買點。
+- **恐懼貪婪指數：** 33（fear）。
+
+**注意**
+- 今日價格是盤中價：執行時台股已開盤（09:31），0050 與 ^TWII 的 11/23 資料都是盤中報價，不是收盤價。報告摘要已註明「盤中價」。收盤後 `pnpm fetch-prices` 會自動修正。
+- 日期上限：缺漏日判斷只回溯 14 天內，這次只有今天缺。
+- 長期觀察訊號：寫入 1 筆 `power-supply`，狀態 `improving`。依據是台電規劃 1,096 億元輸變電投資，支撐大台南科學園區（含台積電 1 奈米）用電。`hyperscaler-capex` 與 `cowos-capacity` 今日新聞沒有具體消息，已略過。
+- 未做的驗證：環境沒有 `sqlite3`，所以沒查資料庫內容，寫入成功只靠函式沒丟例外。
+- 暫時腳本已刪除。
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-24
+[cron-eco-analyze] 2026-11-24T08:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+**今日（2026-11-24，morning）已補齊，共 1 天。**
+
+| 日期 | 訊號 | 分數 |
+|---|---|---|
+| 2026-11-24 | **hold** | 5.0 |
+
+沒有其他缺漏日，也沒有靠搜尋補的日期。今天的 69 則新聞全部來自 RSS。
+
+**判斷依據**
+- **基本面：中性。**
+  - 偏多：黃仁勳 11/23 復任輝達執行長，輝達收漲 31.48%，費半漲 14.03%。台積電公開表示先進製程供不應求，侯永清稱未見客戶調整訂單或出貨。
+  - 偏空：美國會揚言全面調查輝達與商務部。美國 11 月 PMI 降到 54.6，是四個月來最低。分析師認為 AI 估值重評還沒結束。
+  - 新聞多為情緒面反轉，沒有新的訂單或獲利數字。
+- **技術面：仍是下跌趨勢。**
+  - 0050 收 87，低於 MA200（94.97），MA60（106.0）還在下彎。
+  - 距 252 日高點回檔約 25%，RSI 30.7，布林位置約 6%。
+  - 台指期夜盤大漲約 3170 點，會讓開盤大幅跳空。這是情緒反彈，下跌趨勢中不追高，所以維持 hold。
+- **恐懼貪婪指數：** 38（fear）。
+- **與標普 30 日相關性：** 0.626。
+
+**長期觀察訊號：** 今天沒有任何一項有具體新消息，所以沒有寫入。
+
+**事件追蹤**
+- **開新項目：** `congress-nvidia-probe`（美國會調查輝達與商務部，重要性 2）。
+- **更新：** `nvidia-chip-smuggling-probe`（商務部把新加坡 Megaspeed 列入實體清單）、`national-stability-fund-intervention`（行政院召開財經會議，業界建議檢討國安基金規模與啟動時機）。
+- **結案：** `nvidia-ceo-succession`（黃仁勳復任）。
+- **剔除、拒絕：** 無。
+- **目前追蹤中：** 4 項。
+- **單獨搜尋：** 針對國安基金與晶片走私調查各搜了一次，結果都是更早的報導，沒有發佈日期落在 11/23 之後的內容，所以一律沒採用。
+
+暫時腳本 `scripts/tmp-analysis.ts` 與 `scripts/tmp-save.ts` 已刪除。缺漏日判斷改用現成的 `scripts/check-missing-dates.ts`，所以沒另外寫腳本。今天收盤價還沒進 DB，價格資料截至 11/23。
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-25
+[cron-eco-analyze] 2026-11-25T09:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+**`/eco-analyze morning` 完成。** 2026-11-25 報告已存檔，無例外。
+
+**補齊日期**
+- 本次補 1 天：`2026-11-25`。缺漏日判斷只回傳今天，沒有更早的缺漏。
+- 暫時腳本已全部刪除。
+
+**今日報告**
+- 訊號 **hold**，情緒分 **4.0**，分析 64 則新聞。
+- 基本面中性：戴爾 AI 伺服器積壓訂單逾 1323 億美元，需求仍強。川普新關稅（傳日韓 15%）與 Fed 升息疑慮讓費半崩 7.9%，屬資金面衝擊，沒看到獲利下修。
+- 技術面是下跌趨勢：0050 跌破 MA200（95.20），MA60 下彎，距 252 日高點 -22%，RSI 約 40 未超賣。
+- 依決策矩陣，中性搭配任意技術面給 hold，因為下跌趨勢加上總經衝擊，取區間低檔。
+- 恐懼貪婪 35（fear）。
+
+**需注意**
+- **11/25 價格是 09:30 盤中價，不是收盤價。** 0050 為 90.65，^TWII 為 38497.64。`summary` 與 `priceTrends` 都用了這個價格，後續 `fetch-prices` 會改成收盤價。
+- 三檔 ETF 盤中皆跌逾 5%。
+- 新聞時窗保留 64 則、排除 0 則，沒有以舊聞充數。
+
+**長期觀察訊號**
+- 只記錄 `cowos-capacity`：`steady`。依據是童子賢證實輝達投入 10 億美元協助景碩擴產，與 11/19 的紀錄一致。
+- 其餘 key 當日沒有具體消息，整項略過。
+
+**事件追蹤**（現有 3 項，加上開 2 項，共 5 項追蹤中）
+- 新開：
+  - `us-new-tariff-plan`：美國新一輪關稅計畫，重要性 3。
+  - `tsmc-us-expansion`：台積電美國擴產（德州申請、12/4 亞利桑那典禮），重要性 2。
+- 更新：
+  - `national-stability-fund-intervention`：金管會稱限空令 3.0 不設期限。
+  - `congress-nvidia-probe`：報導稱黃仁勳下週赴國會作證，川普不排除入股輝達。這則來自單一媒體，備註已寫「待官方確認」。
+- 沒有結案、剔除或被拒的項目。`nvidia-chip-smuggling-probe` 沒有新的具體進展，所以略過。
+
+**單獨搜尋**
+- 對 3 個既有項目各做一次 WebSearch，結果一則都沒採用。
+- 國安基金那組結果都早於 11/24，國會調查那組不是日期不明就是 6 月的舊事，晶片走私那組早於 11/24。
+
+沒有 commit 任何東西。
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-26
+[cron-eco-analyze] 2026-11-26T09:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+# 盤前分析：2026-11-26（只缺今天，已產生並寫入）
+
+今天的盤前報告已寫入資料庫，過去 14 天沒有其他缺漏日。
+
+| 日期 | 訊號 | 分數 | 新聞數 |
+|---|---|---|---|
+| 2026-11-26（盤前） | **hold** | 4.6 | 53 則（RSS 即時新聞，沒有用搜尋補新聞） |
+
+- **基本面：中性。**
+  - 偏多：美國貿易代表署擬對台灣課 15% 關稅（不與既有關稅疊加），半導體列入豁免，關稅不確定性下降。戴爾第三度上修全年財測，華城說美國 AI 資料中心訂單已排到 2030 年，需求面有具體數字支撐。
+  - 偏空：凱美說輝達新平台 Vera Rubin 延後放量，第四季營收會比上季少。輝達被標普列入可能調降信評的觀察名單。美國通膨沒降溫，市場預期聯準會 12 月升息。
+- **技術面：下跌趨勢。** 0050 盤中 91.6（09:30 的價格，還不是收盤價），低於 200 日均線 95.3；60 日均線往下彎；距一年高點跌了約 21%；RSI 41.5、MACD 柱為負、布林位置 29%。
+- **結論：hold，等趨勢轉強再說。** 就算基本面偏多，跌在 200 日均線下面也只給 hold。
+- 恐懼貪婪指數 38，偏恐懼。0050 與標普 500 近 26 個交易日的相關係數 0.48。
+
+**長期觀察訊號：今天沒有寫入任何一項。** 今天的新聞沒有雲端大廠、CoWoS 封裝、電力、Anthropic、OpenAI 或新雲端業者信用的具體消息。Anthropic 上市後跌破發行價、OpenAI 上市機率降到 28% 這兩則，都不屬於這些指標要看的營收或融資數字（後者還只是預測市場的數字），所以沒記。
+
+## 事件追蹤
+- **新開：** `nvidia-credit-watch`（標普將輝達列入信評觀察，90 天內評估，重要性 2）
+- **更新：**
+  - `national-stability-fund-intervention`：國家隊 11/25 單日動用約 720 億元護盤，其中台積電 527 億元
+  - `us-new-tariff-plan`：美國貿易代表署擬對台課 15% 不疊加關稅、半導體豁免；只是提議，生效日未定，所以沒有結案
+  - `nvidia-chip-smuggling-probe`：美國副總統范斯說司法部長告訴他黃仁勳沒有被調查；另有知情人士說司法部仍在查輝達的客戶
+  - `tsmc-us-expansion`：川普將出席 12/4 台積電亞利桑那擴廠典禮
+- **結案、重新開啟、剔除、被拒絕：** 都沒有
+- **網路搜尋：** 5 個追蹤項目都搜過，但沒有找到晚於上次更新（11/25）的消息，一筆都沒採用。國會調查輝達（`congress-nvidia-probe`）今天新聞沒提到，維持不變。
+- **目前追蹤中：** 6 項
+
+## 景氣階段
+擴張期，最新資料月份是 2026-09，已持續 10 個月。景氣對策信號 41 分（紅燈）。資料沒有過舊，`pnpm fetch-cycle` 執行成功。階段沒換，照規則不寫進摘要。
+
+今天的價格是 09:30 的盤中價，晚點 `fetch-prices` 會用收盤價覆寫。
+
+Sources:
+- [Axios: Huang agrees to face Congress](https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates)
+- [Decrypt: Congress summons Huang, Lutnick](https://decrypt.co/383211/congress-summons-ex-nvidia-ceo-jensen-huang-lutnick-over-chip-exports-to-china?amp=1)
+- [SCMP: criminal probe into Megaspeed](https://scmp.com/tech/tech-war/article/3374742/us-details-criminal-probe-nvidia-customer-megaspeed-over-potential-chip-diversion)
+- [經理人：國安基金第 10 輪護盤](https://www.managertoday.com.tw/articles/view/73282)
+- [Focus Taiwan: Section 301 rate not final](https://focustaiwan.tw/politics/202607240020)
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-27
+[cron-eco-analyze] 2026-11-27T09:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+I generated and saved the 2026-11-27 morning report. No earlier days were missing, so this run only covered today.
+
+| Date | Signal | Score | Fear & Greed |
+|---|---|---|---|
+| 2026-11-27 (morning) | hold | 4.5 (5.0 yesterday) | 38 (fear) |
+
+- **Prices are intraday.** The run started at 09:31, after the market opened, so the 0050 price of 92 is a mid-session quote, not a close. The summary says so.
+- **News:** 45 new items collected. All were published after the last close-session collection; none were excluded.
+- **Fundamentals: neutral.**
+  - Positive: the new US Section 301 tariffs exempt AI servers, phones, PCs, chips and most chip equipment, with Taiwan capped at 15%. Silicon-wafer maker 台勝科 says its capacity is fully booked and prices rise from Q1 next year.
+  - Negative: the Financial Times, citing unnamed sources, reports Nvidia told its manufacturing partners to stop shipping servers to four Southeast Asian countries. Oil is near $100 after attacks on a Saudi refinery and a mine strike in the Strait of Hormuz. US October PCE inflation came in above expectations, raising pressure for a December rate hike.
+- **Technicals: still a downtrend.** 0050 is below its 200-day average (95.4) and its 60-day average is falling. RSI 42, Bollinger position 32%, MACD histogram slightly negative, 20.9% below its 52-week high. Correlation with the S&P 500 over 30 days is 0.48.
+- **Rule applied:** neutral fundamentals plus a downtrend gives hold.
+- No day in this run relied mainly on price data for lack of news.
+
+**Long-term watch signals:** none recorded. None of today's news had concrete figures for the seven tracked indicators.
+
+**Event tracking:** 7 items now active.
+- **Opened:** `fed-cbc-december-rate-decision` (importance 3) — the December rate decisions by the Fed and Taiwan's central bank.
+- **Updated:**
+  - `us-new-tariff-plan` — the exemption list is out, but no effective date yet. The next hurdle is the separate Section 232 semiconductor tariff.
+  - `nvidia-chip-smuggling-probe` — the Southeast Asia shipment halt and the purchase limit on cloud providers with Chinese tenants.
+- **Resolved, reopened, dropped, rejected:** none.
+- **Web searches:** I ran 5, but used none of the results. Every result was older than the item's last update, or couldn't be confirmed. One search found no Financial Times original for the shipment halt. It found an older rule instead: since 11-19, chip exports to Indonesia, Malaysia, Singapore and Thailand need a US licence. The tariff update therefore relies only on today's RSS news.
+
+**Business cycle:** the latest official data is for 2026-09. Taiwan's leading indicators have been in the expansion stage for 10 months. The data isn't stale and the stage hasn't changed, so the summary doesn't mention it. The business-cycle signal score is 41 (red light). `pnpm fetch-cycle` ran successfully.
+
+Sources:
+- [經理人：國安基金第10輪護盤](https://www.managertoday.com.tw/articles/view/73282)
+- [TechNews：301關稅生效](https://finance.technews.tw/2026/07/25/us-301-tariffs-effective-taiwan-10-percent-minimum-5-exemption-conditions/)
+- [TVBS：美眾院委員會查輝達](https://news.tvbs.com.tw/world/4052763)
+- [Al Jazeera：US blocks China remote AI chip access](https://aljazeera.com/economy/2026/11/17/us-moves-to-block-chinas-remote-access-to-ai-chips-amid-nvidia-scandal)
+- [Techzine：Nvidia cuts Asian customers](https://www.techzine.eu/news/privacy-compliance/142878/nvidia-cuts-number-of-asian-customers-in-half-due-to-export-controls/)
+- [聯合報：台積電加碼美國](https://udn.com/news/story/7239/9641175)
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-28
+[cron-eco-analyze] 2026-11-28T08:30:01+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+I finished the morning run for 11/28 (Saturday). The report is saved, and the signal is **hold**.
+
+**Days filled:** 1 day (2026-11-28 only, no gaps).
+
+| Date | Signal | Score | Summary |
+|---|---|---|---|
+| 2026-11-28 | hold | 4.5 | Fundamentals neutral, technicals in a downtrend |
+
+- **News:** 50 RSS items, all inside the morning window. None came from web search, so this is not a "price-led" report.
+- **Fundamentals (neutral):**
+  - Positive: the government statistics office raised its GDP forecast to 13.28% for this year and 6.51% for next year.
+  - Negative: TrendForce says Chinese cloud providers are cutting server memory orders and DRAM contract price gains will shrink, with a possible drop in early 2028.
+  - Negative: tighter US export rules have Nvidia pausing server shipments to Southeast Asia and blocking rentals of computing power to Chinese firms. That hits the Taiwan server makers (Foxconn, Quanta, Wistron).
+- **Technicals:**
+  - 0050 closed at 92.4, below its 200-day average (95.4). The 60-day average is falling (107.3 → 105.1).
+  - RSI is 42.7 and the Bollinger position is 34%, so the price is not stretched either way.
+  - It is about 20.6% below its 52-week high, and its 30-day correlation with the S&P 500 is 0.51.
+  - The Philadelphia semiconductor index jumped 4.69% on Friday, but Taiwan index futures fell 197 points in the night session.
+- **Fear & greed:** 39 (fear).
+- **Long-term watch signals:** none recorded. No news item had a concrete number or company statement for any of the fixed keys.
+
+**Event tracking:**
+- **Opened:** `dram-contract-price-outlook` (importance 2).
+- **Updated:** `nvidia-chip-smuggling-probe`. Nvidia reportedly paused shipments to four Southeast Asian countries, Singapore says it is negotiating with the US, and Bloomberg reports Blackwell chips ended up in a Shanghai data center.
+- **Searched but nothing used:** `fed-cbc-december-rate-decision`, `us-new-tariff-plan`, `national-stability-fund-intervention`, `congress-nvidia-probe` and `nvidia-credit-watch`. No result was newer than each item's last update.
+  - Worth noting: the search found no S&P CreditWatch action on Nvidia, only Moody's moving its outlook to stable (11/18). Next time, check whether this item's source is right.
+- **Resolved / reopened / dropped / rejected:** none.
+- **Active now:** 8 items.
+
+**Business cycle:** the October 2026 data shows the economy in expansion for 11 months. The leading index is 104.6 and rising (+1.48 over 3 months), and the official signal is red at a score of 40, meaning the economy is running hot. Data is current, and `pnpm fetch-cycle` succeeded.
+
+Sources (tracking searches):
+- [technews: Fed October meeting](https://finance.technews.tw/2026/10/29/federal-reserve-3-key-points-two-members-oppose-rate-hold-fighting-inflation-meeting-adjustments/)
+- [technews: 15% tariff](https://finance.technews.tw/2026/01/16/tariff-down-to-15-percent/)
+- [managertoday: national stabilization fund](https://www.managertoday.com.tw/articles/view/73282)
+- [technews: Jensen Huang House interview](https://technews.tw/?p=1652716)
+- [247wallst: Moody's on Nvidia](https://247wallst.com/investing/2026/11/19/moodys-says-jensen-huangs-exit-is-credit-negative-for-nvidia/)
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-29
+[cron-eco-analyze] 2026-11-29T08:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+## 2026-11-29（週日）早盤報告完成
+
+**補齊天數**：1 天，只有今天 2026-11-29。之前沒有缺漏日。
+
+| 日期 | 訊號 | 分數 | 備註 |
+|---|---|---|---|
+| 2026-11-29 | hold | 4.5 | 今天是週日沒有交易，價格沿用 11/27 收盤；分析用了 34 則新聞 |
+
+- **基本面：中性。** 利多有兩則：摩根大通認為 AI 庫存只剩 2–3 週、半導體上行週期可延續到 2028；精測、印能、弘塑第 3 季營收都創新高。利空是法國巴黎銀行把美光降評、目標價砍 54%，並示警記憶體明年恐跌價；另外 AI 伺服器大量流向東南亞，正被外媒檢視。
+- **技術面：下跌趨勢。** 0050 收 92.4，低於 MA200（95.4）；MA60 為 105.1，比 20 天前的 107.3 低，持續下彎。RSI 42.7，布林位置 34%，MACD 柱 -0.03。
+- 恐懼貪婪指數 39，屬「恐懼」區；0050 與標普 30 日相關性 0.51。
+- 這次沒有任何日期是以「價格趨勢為主」產生的。
+
+**長期觀察訊號**：今天的新聞沒有符合條件的具體消息，這次沒有寫入。
+
+**事件追蹤**
+- 新開：無
+- 更新：
+  - `dram-contract-price-outlook`：法巴降評美光，認為記憶體供需 2027 年提前平衡
+  - `nvidia-chip-smuggling-probe`：華爾街日報報導 FBI 約訪熟悉美超微的人士，追查輝達晶片流向中國
+- 結案、重開、剔除、被拒絕：都沒有
+- 單獨搜尋了 5 項：國安基金、232 關稅、12 月利率決策、國會調查輝達、台積電美國擴產。結果都早於各項目上次更新日，或日期不明，全部不採用。黃仁勳 12/1 赴國會約談是 11/17 的舊消息，清單裡已經有了。
+- 目前追蹤中共 8 項。
+
+**景氣階段**：最新資料月份 2026-10，擴張期已持續 11 個月，景氣對策信號 40 分紅燈。階段沒有變，所以 summary 沒提。`pnpm fetch-cycle` 執行成功。
+
+Sources:
+- [國安基金第10次進場（中央社）](https://cna.com.tw/news/afe/202611095002.aspx)
+- [經理人：國安基金第10輪護盤與限空令](https://www.managertoday.com.tw/articles/view/73282)
+- [Axios: Jensen Huang agrees to face Congress](https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates)
+- [TechNews：黃仁勳 12/1 赴眾議院約談](https://technews.tw/?p=1652716)
+- [中央社：央行 9 月理監事會](https://cna.com.tw/news/afe/202609170308.aspx)
+- [TechNews：半導體 232 條款](https://technews.tw/2026/01/15/semiconductor-section-232/)
+- [DIGITIMES：台積美 AZ 廠典禮](https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=707014)
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-11-30
+[cron-eco-analyze] 2026-11-30T08:30:01+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+# 11/30 盤前分析：維持 hold（4.7 分）
+
+只缺今天一天，沒有回溯補漏日，新聞全部來自即時 RSS。報告已存檔（`saveReportSnapshot`，morning 時段）。
+
+| 日期 | 訊號 | 分數 | 恐懼貪婪 | 新聞數 |
+|---|---|---|---|---|
+| 2026-11-30 | hold | 4.7 | 40（neutral） | 57 則 |
+
+**判斷依據**
+- **基本面（訊息混雜，判中性）：**
+  - 利多：主計總處上修今年 GDP 至 13.28%，但這是落後數據。
+  - 利空：野村把 Rubin 今年供貨預估下修 19%；韓國 10 月半導體生產月減 7.4%；GB300 流入中國，可能讓出口管制收緊；全球股票基金單週淨流出 227 億美元。
+- **技術面（仍在下跌趨勢）：**
+  - 0050 收 92.4，在年線 95.41 之下，60 日線向下彎。
+  - RSI 42.7、布林位置 34%，不算過熱。
+  - 距 52 週高點已回檔約 21%。
+  - 上週五費半大漲 4.69%，比較像下跌途中的反彈，趨勢還沒轉向。
+- 依決策表，基本面中性 → hold。
+
+**長期觀察訊號**
+- `power-supply`：記為 improving。依據是「廢除非核家園」公投多數決通過，核電重啟的阻力變小。
+- 其他 6 個項目今天的新聞沒有具體消息，略過。
+
+**事件追蹤**
+- 新開：0 項。可能的候選題材（Rubin 下修、GTC DC、核電公投）不是只有單一券商預測，就是和固定觀察項目重疊，所以沒開。
+- 更新：
+  - `nvidia-chip-smuggling-probe`：彭博報導 GB300 流入中國並點名技嘉，技嘉已發重訊澄清。
+  - `congress-nvidia-probe`：12/1 國會開始質詢黃仁勳，川普再表態支持。
+  - `national-stability-fund-intervention`：政府對國安基金擴大到 1 兆元持正面態度，南韓也擬讓股市穩定基金翻倍。
+- 結案、剔除、拒絕：都沒有。
+- 目前追蹤中共 8 項。
+- 另外搜尋了 5 項（國安基金、Fed 12 月利率、232 關稅、黃仁勳聽證、台積電德州廠），結果都是舊聞或日期不明，全部沒採用。
+  - 搜尋結果寫黃仁勳 11/12 已辭職、12/1 是閉門約談；RSS 新聞則寫他已復職。兩邊說法衝突，那篇日期又不明，所以沒寫進資料庫。
+
+**景氣階段**
+資料到 2026-10，擴張期第 11 個月，景氣對策信號 40 分紅燈，資料是新的。階段沒換，摘要裡沒提。`pnpm fetch-cycle` 執行成功。
+
+**其他**
+價格只更新到 11/27（上週五），今天還沒開盤，所以技術指標以 11/27 收盤為準。
+
+Sources:
+- [自由時報：國安基金規模擴大至1兆 財長回應](https://ec.ltn.com.tw/article/breakingnews/5636788)
+- [經理人：國安基金第10輪護盤](https://www.managertoday.com.tw/articles/view/73282)
+- [中央社：國安基金第10次進場](https://cna.com.tw/news/afe/202611095002.aspx)
+- [Trading Economics：Fed implied rates](https://tradingeconomics.com/united-states/implied-rates/news/602003)
+- [GlobalCapital：Fed likely to hike in December](https://www.globalcapital.com/article/28mssnrew086objxtyohi/fed-now-seen-likely-to-hike-at-december-meeting)
+- [Yahoo Finance：Taiwan says US has no timetable for chip tariffs](https://finance.yahoo.com/economy/policy/articles/taiwan-says-us-no-timetable-055911200.html)
+- [Axios：Jensen Huang agrees to face Congress](https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates)
+- [GV Wire：Huang House interviews](https://gvwire.com/?p=278335)
+- [聯合報：亞利桑那州投資處分析](https://udn.com/news/story/7238/9641792)
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-12-01
+[cron-eco-analyze] 2026-12-01T08:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+## /eco-analyze morning：2026-12-01 已完成
+
+**補齊天數**：1 天，只有今天 2026-12-01，前面沒有缺漏日。
+
+| 日期 | 訊號 | 分數 | 恐懼貪婪 |
+|---|---|---|---|
+| 2026-12-01 | **hold** | 5.5 | 48（中性） |
+
+- **基本面偏多，主要是需求在變好**：
+  - 美國德州逾 1800 件資料中心審查重新啟動。
+  - 弘塑稱需求能見度看到 2028 年、明年成長逾 5 成；印能稱先進封裝客戶持續擴產。
+  - 彭博報導亞馬遜擬對外銷售自研 AI 晶片，台積電、世芯可望受惠。
+- **基本面的反方因素**：黃仁勳本週有 4 場國會約談與聽證；白宮表示晶片外流若屬實，將收緊出口管制。
+- **技術面**：0050 收 96.9，站回 MA200（95.5），MACD 柱翻正，RSI 48.8、布林位置 56%，都不過熱。但 MA60 仍下彎，距 52 週高點回檔 16.7%，上升趨勢還沒確認，所以維持 hold。
+- 本時段新聞 59 則，全部是即時 RSS，沒有以「價格趨勢為主」產生的日期。
+- 資料庫裡 ^TWII 最新只到 11/27 收盤（39308），11/30 那筆沒抓進來，報告裡的 ^TWII 數字是 11/27 的。新聞顯示 11/30 收在 41119.55。
+
+**長期觀察訊號**：只有 `cowos-capacity` 一項，記為 steady（依據是弘塑與印能的展望）。
+
+**事件追蹤**：
+- 新開：無。德州資料中心這件事只在盤勢評論中出現，缺少具體流程，寫不出下一步與結案條件，所以沒開。
+- 更新：`national-stability-fund-intervention`、`congress-nvidia-probe`、`nvidia-chip-smuggling-probe`
+- 結案、剔除、拒絕：無
+- 今天另外搜尋了 5 項：Fed 利率決策、美國新關稅、國安基金、輝達信評、台積電美國擴產。結果不是沒有日期，就是早於該項目上次更新日，一律沒有採用。
+- 目前追蹤中共 8 項。
+
+**景氣階段**：最新資料月份 2026-10，擴張期已持續 11 個月，景氣對策信號 40 分（紅燈）。階段沒有變，所以 summary 沒提。
+
+`pnpm fetch-cycle` 以 exit code 1 結束：FRED 的 UMCSENT、PAYEMS、INDPRO 三個序列回傳 HTTP 404。其餘國發會與 FRED 序列都已更新，景氣資料不算過舊，不影響今天的報告。這三個序列的抓取網址可能需要檢查。
+
+Sources（Step 2.8 搜尋過，都沒有採用）：
+- [InvestmentNews: PCE cools, rate hikes loom](https://www.investmentnews.com/equities/pce-data-cools-but-further-rate-hikes-loom/268415)
+- [NTD: US cuts tariffs on select Taiwan goods](https://www.ntd.com/us-cuts-tariffs-on-select-taiwan-goods-but-chip-question-remains-open_1148680.html)
+- [經理人：國安基金第 10 輪護盤](https://www.managertoday.com.tw/articles/view/73282)
+- [CNA：國安基金第 10 次進場](https://cna.com.tw/news/afe/202611095002.aspx)
+- [TMGM: S&P upgrades Nvidia](https://www.tmgm.com/en/analysis/market-news/sp-upgrades-nvidia-rating-on-strong-ai-demand)
+- [Tom's Hardware: TSMC Arizona Fab 21 ceremony](https://tomshardware.com/tech-industry/both-trump-and-biden-expected-to-attend-tsmcs-arizona-fab-grand-opening-ceremony-fab-21-opens-in-december)
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+npm notice
+npm notice New major version of npm available! 11.16.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-12-02
+[cron-eco-analyze] 2026-12-02T08:30:01+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+2026-12-02 morning 報告已存好。今天是唯一缺漏日，所以只補了這一天。暫時腳本都已刪除。
+
+**訊號**
+- 訊號 `hold`，情緒分 5.8（前一日 5.4）。
+- 基本面偏多：輝達稱雲端合約積壓由約 2 兆美元增至逾 2.5 兆美元，未見 AI 支出見頂。美國 10 月資料中心建設支出年增 93.9%，費半漲 4.7%。
+- 技術面（0050 收 97.9）：站上 MA200（95.8），但低於下彎的 MA60（104.8）。RSI 50、布林位置 64%，離 252 日高點回檔 15.9%。
+- 趨勢未確認，加上黃仁勳 12/3 參院聽證和出口管制是變數，所以維持 hold。
+- 恐懼貪婪指數 53（中性），與標普 30 日相關性 0.54。
+
+**資料與寫入**
+- 新聞：本時段保留 58 則，無排除。
+- 價格：`pnpm fetch-prices` 正常。
+- 長期觀察訊號寫了 2 項，都是 `improving`：`hyperscaler-capex`（輝達稱雲端合約積壓增至逾 2.5 兆美元）、`ai-credit-stress`（CoreWeave 的 43 億美元聯貸）。
+- 報告摘要一度 122 字、超過 120 字上限，已縮到 119 字重存，資料庫裡只有一筆。
+
+**事件追蹤**
+- 新開：`us-government-nvidia-stake`（美政府研議入股輝達，重要性 2）。
+- 更新：`congress-nvidia-probe`、`nvidia-chip-smuggling-probe`、`dram-contract-price-outlook`。
+- 結案、重啟、剔除、`rejected` 都是 0。目前追蹤中共 9 項。
+- 單獨搜尋了 5 項：美國關稅、Fed 12 月利率、國安基金、標普對輝達的信評觀察、台積電美國擴產。結果都沒採用，原因如下：
+  - 關稅、Fed、國安基金的結果都早於各項上次更新日。
+  - 標普的結果沒有日期，內容還和既有紀錄矛盾（說標普升評，既有紀錄是列入觀察）。
+  - 台積電的結果沒找到相關報導。
+
+**景氣階段**
+- 最新資料月份 2026-10，擴張期，已持續 11 個月，景氣對策信號 40 分（紅燈），資料未過期。
+- 階段沒換，所以報告裡沒提。
+- `pnpm fetch-cycle` 正常。
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-12-03
+[cron-eco-analyze] 2026-12-03T08:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in ends between 2026-12-09 and 2026-12-12 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+2026-12-03 morning 報告已存入（`saveReportSnapshot`，session=`morning`）。DB 讀回驗證過：hold、4.8 分、摘要 119 字、51 則新聞、5 則頭條、4 檔價格趨勢。
+
+## 本次補齊
+- 缺漏日只有 **2026-12-03**（今天）。
+- 12/03：**hold**，情緒分 **4.8**（前日 5.1）。
+- 依賴新聞只有 RSS，沒有補漏日，所以沒有「以價格趨勢為主」的報告。
+
+## 判斷依據
+- **基本面：中性。**
+  - 需求仍強：TrendForce 指前五大 NAND 廠 Q3 營收季增 25.2%，AWS 發表新自研 AI 晶片，重電訂單滿到 2030。
+  - 轉弱訊號：Marvell 示警交換器需求轉弱，日經報導十大伺服器廠有九家前三季自由現金流為負，輝達走私調查與國會聽證添政策風險。費半跌 2.59%，台積電 ADR 跌 2.04%。
+- **技術面：趨勢未明。**
+  - 0050 收 97.30，只高於 MA200（95.92）1.4%，低於下彎的 MA60（104.70）。
+  - RSI 49.5，MACD 柱轉正（+0.99），布林位置 61%。
+  - 距 252 日高點回檔 16.4%，30 日跌 10.94%。
+- **其他：** 恐懼貪婪指數 48（中性），與標普 30 日相關性 0.546。景氣擴張期（已持續 11 個月），階段沒換，所以摘要沒提。
+
+## 長期觀察訊號
+今天沒有符合「具體、且有對應標題」的新消息，所以沒有呼叫 `saveWatchSignals`。AWS 的新晶片沒有資本支出數字，不算 `hyperscaler-capex`；華城訂單屬重電需求，不算 `power-supply`。
+
+## 事件追蹤
+- **開新項目：** 無。
+- **更新（4 項）：**
+  - `fed-cbc-december-rate-decision`：ADP 就業略弱，緩解升息擔憂。
+  - `congress-nvidia-probe`：眾院情報委要求黃仁勳 12/9 出席聽證。
+  - `nvidia-chip-smuggling-probe`：司法部長稱輝達非調查對象。
+  - `dram-contract-price-outlook`：NAND 營收與 Q4 報價。
+- **結案、重開、剔除、`rejected`：** 皆為 0。
+- **目前追蹤中：** 10 項，今天沒有新增或移出。
+- **網路搜尋：** 依規則對 5 項各搜一次（`us-new-tariff-plan`、`fed-cbc-december-rate-decision`、`national-stability-fund-intervention`、`nvidia-credit-watch`、`tsmc-us-expansion`），**全數不採用**。
+  - 回傳的多是 2025 年 12 月的 Fed 降息新聞，或 2026 年 11 月以前的舊報導。
+  - S&P 對輝達的 90 天觀察，搜尋沒有證實。
+  - 台積電 12/4 典禮與德州減稅沒有搜到結果。
+
+## 需留意
+- 盧特尼克的參院作證日期兩家媒體不一致：自由財經寫 12/10，財訊快報寫 12/17。我在追蹤紀錄中註明「待確認」，風險欄先未寫日期。
+- 摘要第一版超過 120 字，我縮了兩次才寫入。第一次存的是 140 字版本，第二次試存被長度檢查擋下，第三次才成功。最後 DB 裡是 119 字版本。
+- `pnpm fetch-cycle` 成功。FRED 序列最新到 2026-10（`T10Y2Y` 到 12 月，`ICSA` 與 `FEDFUNDS` 到 11 月），景氣資料沒有過期。
+- 暫時腳本都已刪除。
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-12-04
+[cron-eco-analyze] 2026-12-04T08:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in ends between 2026-12-09 and 2026-12-12 (in 5 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+**今日 morning 報告已存。** 只缺今天，補 1 天：
+
+| 日期 | 訊號 | 分數 |
+|---|---|---|
+| 2026-12-04 | hold | 5.3 |
+
+- **基本面：** 中性偏多。南亞科、精測 11 月營收創高，聯發科光學引擎設計定案。反面是輝達晶片走私與出口管制疑慮；新聞中未見台積電新營收或財測數字。
+- **技術面（12/3 收盤）：** 0050 收 99.2，站上 MA200（約 96.1），仍低於下彎的 MA60（約 104.6）。RSI 52，不過熱，趨勢未明。
+- **其他：** 恐懼貪婪 53（中性）；0050 與標普相關係數 0.55。
+- **新聞：** 本時段 60 則，沒有靠價格趨勢硬撐的日期。
+
+**長期觀察訊號：** `ai-credit-stress` 記為轉強。CoreWeave 43 億美元聯貸超額認購，利差下修；惠譽另對新興雲端業者示警。
+
+**事件追蹤（追蹤中 10 項）**
+- **更新：** `congress-nvidia-probe`、`nvidia-chip-smuggling-probe`、`dram-contract-price-outlook`
+- **開新、結案、重開、剔除、拒絕：** 無
+- **單獨搜尋 5 項：** 關稅、國安基金、Fed、台積電美國擴產、輝達信評，都沒記更新（日期過舊或不明，或沒有實質新進展）
+
+**景氣：** 資料月份 2026-10，擴張期第 11 個月，景氣對策信號 40 分紅燈。資料未過舊，`pnpm fetch-cycle` 成功。
+
+**資料缺口：** `00692.TW` 價格缺 11/30 日線（0050 該日有），它的 30／90 日漲跌幅可能偏一個交易日。這次沒補。
+
+暫時腳本已刪。
+
+Sources（單獨搜尋參考）：
+- [中央社：232 條款半導體](https://cna.com.tw/news/aipl/202611260054.aspx)
+- [自由財經：限空令](https://ec.ltn.com.tw/article/breakingnews/5646365)
+- [Kalshi：Fed 利率機率](https://kalshi.com/fed-rate-odds)
+- [科技新報：台積電亞利桑那典禮](https://finance.technews.tw/2026/12/01/trump-to-attend-tsmc-new-plant-groundbreaking-ceremony-in-arizona-on-the-4th/)
+- [TNW：S&P 輝達信評觀察](https://thenextweb.com/news/nvidia-credit-rating-sp-creditwatch-governance)
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-12-05
+[cron-eco-analyze] 2026-12-05T08:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in ends between 2026-12-09 and 2026-12-12 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+You've hit your weekly limit · resets 9am (Asia/Taipei) · out of usage credits
+[check-missing-dates] 缺漏 1 天：2026-12-05
+[cron-eco-analyze] 2026-12-05T09:00:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in ends between 2026-12-09 and 2026-12-12 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+今天（2026-12-05，週六）報告已存。只缺這 1 天，沒有回溯補漏日。
+
+| 日期 | 訊號 | 分數 | 新聞 |
+|---|---|---|---|
+| 2026-12-05 | hold | 4.2 | 58 則 |
+
+**判斷依據**
+- **基本面中性：** 台積電稱產能仍供不應求。利空是 OpenAI 傳營收未達內部目標，輝達延交 10-Q 並認內控重大缺失。
+- **技術面趨勢未明：** 0050 收 96.4（12/4），只高於 MA200（96.18）約 0.2%；MA60 為 104.4 且下彎。RSI 48，MACD 柱 +1.12。
+- **週一風險：** 週五費半跌逾 6%，台股現貨尚未反映。台指期夜盤只小漲 16 點，沒有續跌。
+- **其他指標：** 恐懼貪婪 46（中性），與標普相關係數 0.55。
+
+**事件追蹤（目前 12 項，已滿）**
+- **開新：** `nvidia-10q-delay`
+- **更新：** `fed-cbc-december-rate-decision`、`us-new-tariff-plan`、`congress-nvidia-probe`、`tsmc-us-expansion`
+- **結案、剔除、拒絕：** 無
+- **單獨搜尋：** 國安基金、輝達信評、美政府入股案沒找到比上次更新的進展，未寫入。
+- **提醒：** 12 項有 6 項是輝達相關。清單已滿，下次開新項目會淘汰重要性最低者或被拒絕。
+
+**長期觀察訊號：** 本次未記錄。OpenAI 營收消息是媒體報導，不是公司表態；魏哲家談的產能沒有指明 CoWoS。
+
+**景氣：** 最新資料 2026-10，擴張期，已 11 個月，對策信號 40 分（紅燈）。`pnpm fetch-cycle` 以錯誤結束：FRED `ICSA` 回 HTTP 404，國發會與其他 FRED 序列正常。
+
+**發現一個程式問題（未修改）**
+- `lib/price-store.ts` 的 `getPriceTrend` 用 `slice(-365)` 算 52 週高低點，取到的是 365 個**交易日**（從 2025-06-02 起，約 18 個月）。
+- 0050 低點因此顯示 43.81；近 250 個交易日的低點是 59.45。
+- 今天報告的 `low52w` 沿用了函式結果。恐懼貪婪的位置分項也偏高（72，修正後約 65）。
+- 要修的話我可以改成 250 筆並補測試。
+
+資料庫與新聞檔已更新，沒有 commit；暫時腳本已刪。
+
+Sources（單獨搜尋）：
+- [S&P 將輝達列入信評觀察](https://www.businessday.co.za/world/international-companies/2026-11-25-sp-warns-nvidia-faces-high-risk-of-credit-downgrade/)
+- [美政府研議入股輝達](https://en.cryptonomist.ch/2026/12/01/white-house-nvidia-stake/)
+- [限空令 3.0](https://news.pts.org.tw/article/836805)
+- [232 調查與半導體稅率](https://cna.com.tw/news/aipl/202611260054.aspx)
+- [Fed 10 月會議](https://www.nationthailand.com/news/world/40072859)
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-12-06
+[cron-eco-analyze] 2026-12-06T08:30:01+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in ends between 2026-12-09 and 2026-12-12 (in 3 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+## 12/06（週日）盤前分析完成
+
+只缺今天，補 1 天，無回溯補漏日。
+
+**12/06：hold，4.2 分**（新聞 54 則；休市，價格用 12/4 收盤）
+- **基本面：中性。** 利多：鴻海 11 月營收年增 49%、台積電稱晶圓供不應求。利空：輝達重查台廠出貨，估約 303 億美元營收受影響。
+- **技術面：趨勢未明。** 0050 收 96.4，僅高於年線（MA200）0.2%；季線（MA60）下彎；RSI 48 不過熱。
+- **本週留意：** FOMC（12/8–9）、黃仁勳眾院祕密聽證（12/9）、美國 CPI 與博通財報（12/10）。
+
+**觀察訊號：** `cowos-capacity` 持平，其他無具體新消息。
+
+**事件追蹤（追蹤中 12 項）**
+- 更新：`nvidia-10q-delay`、`tsmc-us-expansion`
+- 開新、結案、重開、剔除、拒絕：無
+- 台廠出貨審查我併入 `nvidia-10q-delay`，沒另開項目。清單已滿，另開會擠掉 `nvidia-credit-watch`。但該項結案條件不含「恢復出貨」，想單獨追請說。
+- 單獨搜尋 5 項（國安基金、Fed、10-Q、關稅、標普觀察），無可採用新進展：結果較舊、日期不明或僅預測。
+
+**景氣：** `fetch-cycle` 成功。最新資料 2026-10，擴張期第 11 個月，紅燈 40 分；階段沒換，摘要未提。
+
+**要注意**
+1. **程式 bug：** `lib/price-store.ts:63` 用 `slice(-365)` 取 365 個交易日（約 1.5 年），不是 52 週。0050 低點算成 43.81，實際 61.55。
+   - 今天報告已改用正確值，恐懼貪婪指數（43，中性）也用正確值算。
+   - 程式沒改。舊報告 52 週低點可能同樣錯（沒逐筆查），儀表板區間條也受影響。要修請說。
+2. **待查證：** 「輝達認內控重大缺失」來自中文新聞；英文搜尋摘要沒看到此說法，只提延交與內部調查。建議對 SEC 原件確認。
+
+Sources:
+- [CFO Dive：輝達 10-Q 延交](https://www.cfodive.com/news/nvidia-cfo-says-10q-delayed-diligence-sec-legal-regulation/876058/)
+- [中央社：301 台灣關稅](https://cna.com.tw/news/aipl/202611260088.aspx)
+- [InvestingLive：標普信評觀察](https://investinglive.com/stocks/s-p-puts-nvidia-s-aa-rating-on-watch-for-a-possible-cut-as-moody-s-holds-steady/)
+- [Money365：12 月 FOMC 前瞻](https://www.money365.market/articles/fed-december-2026-meeting-preview)
+- [TVBS：限空令與國安基金](https://news.tvbs.com.tw/money/4054203)
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-12-07
+[cron-eco-analyze] 2026-12-07T08:30:01+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in ends between 2026-12-09 and 2026-12-12 (in 2 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+**`/eco-analyze morning` 完成。** 補 1 天：2026-12-07。
+
+| 日期 | 訊號 | 分數 | 新聞 |
+|---|---|---|---|
+| 2026-12-07 | hold | 4.2 | 67 則 |
+
+- **基本面中性：** MLCC 漲價逾九成（供應鏈消息）。反面：B300、GB300 租金 11 月首跌 10%，輝達重查台廠出貨。
+- **技術面趨勢未明：** 0050 收 96.4，僅略高於年線 96.2；季線下彎，RSI 48。價格是 12/4 收盤，尚未反映上週五費半重挫。
+- **恐懼貪婪：** 46（中性）。
+- **本週留意：** Fed 會議、美國 CPI、輝達 10-Q、台積電營收、黃仁勳 12/10 眾院聽證。
+- **無缺新聞日期**，沒有只靠價格判斷的報告。
+- **長期觀察訊號：** 今天無符合條件的新消息，未寫入。
+
+**事件追蹤**（追蹤中 12 項，已滿）
+- **新開：** `gpu-rental-price-decline`、`taiwan-chip-export-control`
+- **更新：** `nvidia-10q-delay`、`congress-nvidia-probe`、`nvidia-chip-smuggling-probe`、`national-stability-fund-intervention`
+- **剔除：** `nvidia-credit-watch`、`us-government-nvidia-stake`，原因都是清單滿，讓位給新項目（重要性 2）
+- **結案／重開／拒絕：** 無
+- **注意：** 標普對輝達的 90 天信評觀察還沒結束。想繼續追，到儀表板重開並釘選；重開會再擠掉一個未釘選項目。
+
+**景氣階段：** 資料月份 2026-10，擴張期，已 11 個月（對策信號 40 分，紅燈）。`pnpm fetch-cycle` 成功。
+
+**單獨搜尋 5 項：** 沒有採用任何結果，都是舊聞、日期不明或無新進展。兩則舊聞可能值得你知道，未寫入追蹤，我也沒打開原文查證：
+- **關稅：** [11/26 報導](https://finance.technews.tw/2026/11/26/taiwan-301-tariff-rate-15-cheng-li-chun-equivalent-us-fta-superior-china-southeast-asia/)指台灣 301 建議稅率 15% 不疊加，尚未定案。現有 `us-new-tariff-plan` 最新紀錄沒提到。
+- **輝達 10-Q：** [搜尋結果](https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses)指公司打算在 5 天寬限期內補交。
+
+**資料缺口：** `00692.TW` 少 11/30 日線，它的 30／90 日漲跌基準可能偏一天。沒有修。
+
+Sources:
+- [科技新報：台灣 301 關稅 15%](https://finance.technews.tw/2026/11/26/taiwan-301-tariff-rate-15-cheng-li-chun-equivalent-us-fta-superior-china-southeast-asia/)
+- [StockAnalysis：Nvidia delays 10-Q](https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses)
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-12-08
+[cron-eco-analyze] 2026-12-08T09:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in ends between 2026-12-09 and 2026-12-12 (in 1 day at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+報告已存。補齊 1 天：2026-12-08（`morning`），53 則新聞，無缺新聞日。
+
+**2026-12-08：`hold`，4.1 分**（昨收盤 4.0）
+
+- **基本面：中性。** 力成、京元電、矽格 11 月營收創高，AI 伺服器出貨未降溫。輝達內控與出口管制風險升高。新聞未見砍單或財測下修。
+- **技術面：下跌趨勢。** 0050 在 90.40，低於年線約 6%，季線下彎，距高點 -22%。RSI 41，布林位置 28%，MACD 柱仍正但縮小。
+- **其他：** 恐懼貪婪 39（恐懼），與標普相關性 0.56。
+- **盤中價：** 本次 09:31 執行，已開盤，所以價格不是收盤價。
+- **重編財報：** 新聞稱「恐重編」屬示警。搜尋結果顯示輝達 12/4 文件稱內控缺失未造成過去財報錯誤（[來源](https://digg.com/world-business/4ulljztd)，二手轉述）。
+
+**本週看點：** 12/9（美國時間）輝達補交 10-Q；12/10 凌晨 3 時（台北）Fed 決議，預期升息 1 碼。
+
+**事件追蹤（追蹤中 12 項，已滿）**
+- 開新：無
+- 更新：`fed-cbc-december-rate-decision`、`nvidia-10q-delay`、`congress-nvidia-probe`、`nvidia-chip-smuggling-probe`
+- 結案／重開／剔除／拒絕：無
+- 單獨搜尋 5 項（關稅、利率、國安基金、輝達 10-Q、荷姆茲）：沒有可採用的新進展
+
+**長期觀察訊號：** 無具體新證據，本次不寫入。
+
+**景氣階段：** 資料月份 2026-10，擴張期，已 11 個月，對策信號 40 分紅燈。`pnpm fetch-cycle` 成功。
+
+**⚠️ 發現問題：Yahoo 新聞時間早了 8 小時**
+- Yahoo RSS 把 UTC 時間標成 `+0800`（原始值 `01:21 +0800`，當時實際是 01:31 UTC）。`scripts/collectors/rss.ts:32` 照單全收。
+- 推論：`midday`／`close` 時段的 Yahoo 新聞會被當舊聞丟掉。盤中 log 我沒查。
+- 本次早盤排除 0 則，但存下的 Yahoo 發佈時間偏早。
+- 沒改程式，已記入記憶。要修的話我可以做：只對 Yahoo 來源校正時區，加測試。
+
+暫時腳本已刪，沒有 commit。
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+npm notice
+npm notice New major version of npm available! 11.16.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 缺漏 1 天：2026-12-09
+[cron-eco-analyze] 2026-12-09T09:30:02+08:00 running /eco-analyze
+Permission allow rule (.claude/settings.local.json): Write(//home/eason/eason/playground/eco-news/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(//home/eason/eason/playground/eco-news/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-12. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+## eco-analyze 完成（2026-12-09 morning）
+
+補齊 1 天，只有今天，無回溯補漏日。
+
+| 日期 | 訊號 | 分數 | 重點 |
+|---|---|---|---|
+| 2026-12-09 | **hold** | 4.1 | 基本面中性，0050 下跌趨勢 |
+
+- **基本面：** 廣達 11 月營收創同期新高、緯創創單月新高。反面：手機儲存晶片合約價近兩年首跌，輝達合規與出口管制風險未解。
+- **技術面：** 0050 90.9（-0.44%），低於年線約 6%、季線下彎，RSI 41，距收盤高點回檔約 22%。
+- **恐懼貪婪：** 39（fear）。
+- **價格是盤中價：** 09:30 執行，已開盤，非盤前價。
+- **新聞：** 54 則。
+
+**事件追蹤**（追蹤中 12 項）
+- **更新 6 項：** `fed-cbc-december-rate-decision`、`us-new-tariff-plan`、`congress-nvidia-probe`、`nvidia-chip-smuggling-probe`、`taiwan-chip-export-control`、`dram-contract-price-outlook`
+- **開新、結案、重開、剔除、拒絕：** 皆無。
+- **單獨搜尋：** 查了 5 項（10-Q、Fed、國安基金、關稅、荷姆茲），沒有可採用的新進展。
+- **輝達 10-Q：** 期限美國時間 12/9，搜尋未見已申報。「恐再延」只是匿名消息，未記錄。
+- **越南 301 調查（擬課最高 35%）：** 未開新項目。清單已滿，與關稅項目性質相近，不值得擠掉荷姆茲。
+
+**關稅項目有落差：** 搜尋顯示 USTR 11/25 已[提出 301 產能過剩關稅草案](https://www.globaltradeandsanctionslaw.com/ustr-proposes-section-301-tariffs-on-14-economies-in-structural-excess-capacity-investigations/)，台灣最高 15%、備案 25%，尚未定案。日期早於該項目上次更新（12/05），依規則未寫入；追蹤標題仍是「傳日韓15%」。
+
+**長期觀察訊號：** 今天新聞無具體依據，未寫入。
+
+**景氣階段：** 資料月份 2026-10，擴張期第 11 個月，對策信號 40 分紅燈。階段沒變，報告未提。
+
+**資料問題**
+- `pnpm fetch-cycle` 結束碼 1：FRED `PERMIT` 回 HTTP 404。國發會與其他 FRED 序列有更新。
+- Yahoo RSS 發佈時間仍早 8 小時。本時段 54 則全保留，但盤中、收盤時段可能漏收 Yahoo 新聞。
+
+暫時腳本已刪。
+
+Sources:
+- [USTR 301 草案](https://www.globaltradeandsanctionslaw.com/ustr-proposes-section-301-tariffs-on-14-economies-in-structural-excess-capacity-investigations/)
+- [輝達延交 10-Q（CASRAI）](https://casrai.org/news/nvidia-12b-25-late-10-q-material-weaknesses-huang-probe-taiwan-shipments-2026)
+- [國安基金 12/8 表態（工商時報）](https://www.ctee.com.tw/news/20261208700644-430201)
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
+[check-missing-dates] 無缺漏，略過
